@@ -1,106 +1,131 @@
 #include "differ.h"
 
-node_t* NewNode (type_n type, val_t value, node_t* left_node, node_t* right_node)
+const char* ErrToStr (err_t err)
 {
-    if (left_node == right_node && left_node != nullptr)
+    switch (err)
     {
-        fprintf(stderr, "The same ptr on right and left nodes! r: [%p], l: [%p]", left_node, right_node);
-        return nullptr;
+        case DIFF_OK:               return "ok";
+        case DIFF_ERR_NO_MEMORY:    return "no memory";
+        case DIFF_ERR_NULL_PTR:     return "unexpected null pointer";
+        case DIFF_ERR_SAME_CHILD:   return "same node used as left and right child";
+        case DIFF_ERR_BAD_TYPE:     return "unknown node type";
+        case DIFF_ERR_BAD_OP:       return "unknown operation";
+        case DIFF_ERR_FILE:         return "cannot open file";
+        case DIFF_ERR_SYNTAX:       return "syntax error in expression";
+        case DIFF_ERR_NO_VAR:       return "no such variable";
+        case DIFF_ERR_VAR_OVERFLOW: return "variable array overflow";
+        case DIFF_ERR_DIV_ZERO:     return "division by zero";
+        case DIFF_ERR_SYSTEM:       return "external command failed";
+        default:                    return "unknown error";
     }
+}
+
+err_t NewNode (type_n type, val_t value, node_t* left_node, node_t* right_node, node_t** out)
+{
+    assert(out);
+    *out = nullptr;
+
+    if (left_node == right_node && left_node != nullptr)
+        return DIFF_ERR_SAME_CHILD;
 
     node_t* ptr = (node_t*) calloc (1, sizeof(node_t));
     if (ptr == nullptr)
-    {
-        fprintf(stderr, "No memory!");
-        return nullptr;
-    }
+        return DIFF_ERR_NO_MEMORY;
 
     ptr->type  = type;
     ptr->value = value;
     ptr->left  = left_node;
     ptr->right = right_node;
 
-    return ptr;
+    *out = ptr;
+    return DIFF_OK;
 }
 
-node_t* NewNum (double num)
+err_t NewNum (double num, node_t** out)
 {
     val_t value = {};
     value.num = num;
-    return NewNode(NUM, value, nullptr, nullptr);
+    return NewNode(NUM, value, nullptr, nullptr, out);
 }
 
-node_t* NewVar (char var)
+err_t NewVar (char var, node_t** out)
 {
     val_t value = {};
     value.var = var;
-    return NewNode(VAR, value, nullptr, nullptr);
+    return NewNode(VAR, value, nullptr, nullptr, out);
 }
 
-node_t* NewOp (cmd_n op, node_t* left, node_t* right)
+err_t NewOp (cmd_n op, node_t* left, node_t* right, node_t** out)
 {
     val_t value = {};
     value.op = op;
-    return NewNode(OP, value, left, right);
+    return NewNode(OP, value, left, right, out);
 }
 
-void DumpToFile (const node_t* node, const char* filename)
+err_t DumpToFile (const node_t* node, const char* filename)
 {
+    assert(filename);
+
     FILE* out = fopen(filename, "w");
     if (out == nullptr)
-    {
-        fprintf(stderr, "Cannot open file %s for Infix FIle Dump\n", filename);
-        return;
-    }
+        return DIFF_ERR_FILE;
 
-    DumpInfix(node, out);
+    err_t err = DumpInfix(node, out);
 
     fclose(out);
+    return err;
 }
 
-void DumpInfix (const node_t* node, FILE* out)
+err_t DumpInfix (const node_t* node, FILE* out)
 {
+    assert(out);
+    assert(out != stdin);
+
     if (node == nullptr)
-        return;
+        return DIFF_OK;
 
     switch (node->type)
     {
         case OP:
-            PrintOp(node, out);
-            break;
+            return PrintOp(node, out);
         
         case NUM:
             fprintf(out, "%g", node->value.num);
-            break;
+            return DIFF_OK;
 
         case VAR:
             fprintf(out, "%c", node->value.var);
-            break;
+            return DIFF_OK;
 
         default:
-            fprintf(stderr, "Incorrect operator!");
-            return;
+            return DIFF_ERR_BAD_TYPE;
     }
 }
 
-void PrintOp (const node_t* node, FILE* out)
+err_t PrintOp (const node_t* node, FILE* out)
 {
     assert(node);
+    assert(out);
 
-    const char* sym = OpToStr((cmd_n) node->value.op);
+    const char* sym = OpToStr(node->value.op);
     if (sym == nullptr)
-    {
-        fprintf(stderr, "Unknown operation code: %g\n", node->value.num);
-        return;
-    }
+        return DIFF_ERR_BAD_OP;
 
     fprintf(out, "(");
-    DumpInfix(node->left, out);
+
+    err_t err = DumpInfix(node->left, out);
+    if (err != DIFF_OK)
+        return err;
+
     fprintf(out, "%s", sym);
-    DumpInfix(node->right, out);
+
+    err = DumpInfix(node->right, out);
+    if (err != DIFF_OK)
+        return err;
+
     fprintf(out, ")");
 
-    return;
+    return DIFF_OK;
 }
 
 const char* OpToStr (cmd_n oper)
@@ -125,13 +150,36 @@ void DestroyNode (node_t* node)
     free(node);
 }
 
-node_t* CopyNode (const node_t* node)
+err_t CopyNode (const node_t* node, node_t** out)
 {
-    if (node == nullptr)
-        return nullptr;
+    assert(out);
+    *out = nullptr;
 
-    return NewNode(node->type, node->value, CopyNode(node->left),
-                   CopyNode(node->right));
+    if (node == nullptr)
+        return DIFF_OK;
+
+    node_t* left  = nullptr;
+    node_t* right = nullptr;
+
+    err_t err = CopyNode(node->left, &left);
+    if (err != DIFF_OK)
+        return err;
+
+    err = CopyNode(node->right, &right);
+    if (err != DIFF_OK)
+    {
+        DestroyNode(left);
+        return err;
+    }
+
+    err = NewNode(node->type, node->value, left, right, out);
+    if (err != DIFF_OK)
+    {
+        DestroyNode(left);
+        DestroyNode(right);
+    }
+
+    return err;
 }
 
 #ifdef DEBUG_DUMP
@@ -140,10 +188,15 @@ node_t* CopyNode (const node_t* node)
                        "label=\"{ { %s | " val_fmt " } | Ptr: %p | "                            \
                        "{ <left> Ptr(L): %p | <right> Ptr(R): %p } }\"];\n",                    \
                        (node), (color), (type_str), (val), (node), (node->left), (node->right)) 
+    #define PRINT_NODE_LABEL(dot, node_parent, node_connect)                                    \
+        fprintf((dot), "    node_%p:left -> node_%p \n", (node_parent), (node_connect));        
 #else
     #define PRINT_NODE(dot, node, color, type_str, val_fmt, val)                                \
         fprintf((dot), "    node_%p [shape=Mrecord, style=filled, fillcolor=\"%s\", "           \
                        "label=\"{ %s | " val_fmt " }\"];\n", (node), (color), (type_str), (val))
+    #define PRINT_NODE_LABEL(dot, node_parent, node_connect)                                    \
+            fprintf((dot), "    node_%p -> node_%p \n", (node_parent), (node_connect));
+
 #endif
 
 void DumpNodeDot (const node_t* node, FILE* dot)
@@ -174,38 +227,18 @@ void DumpNodeDot (const node_t* node, FILE* dot)
     if (node->left != nullptr)
     {
         DumpNodeDot(node->left, dot);
-
-        #ifdef DEBUG_DUMP
-            fprintf(dot, "    node_%p:left -> node_%p \n", node, node->left);
-        #else
-            fprintf(dot, "    node_%p -> node_%p \n", node, node->left);
-        #endif
+        PRINT_NODE_LABEL(dot, node, node->left);
     }
 
     if (node->right != nullptr)
     {
         DumpNodeDot(node->right, dot);
-
-        #ifdef DEBUG_DUMP
-            fprintf(dot, "    node_%p:right -> node_%p \n", node, node->right);
-        #else
-            fprintf(dot, "    node_%p -> node_%p \n", node, node->right);
-        #endif
+        PRINT_NODE_LABEL(dot, node, node->right);
     }
 }
 
-void GraphDump (const node_t* root, const char* name_dot, const char* name_png)
+void GraphDumpPreable (FILE* dot)
 {
-    assert(name_dot);
-    assert(name_png);
-
-    FILE* dot = fopen(name_dot, "w");
-    if (dot == nullptr)
-    {
-        fprintf(stderr, "Cannot open file %s for GraphDump\n", name_dot);
-        return;
-    }
-
     fprintf(dot, "digraph Tree {\n");
 
     fprintf(dot, "    rankdir=TB;\n");
@@ -214,6 +247,18 @@ void GraphDump (const node_t* root, const char* name_dot, const char* name_png)
     fprintf(dot, "    splines=curved;\n");
     fprintf(dot, "    node [fontname=\"Arial\"];\n");
 
+}
+
+err_t GraphDump (const node_t* root, const char* name_dot, const char* name_png)
+{
+    assert(name_dot);
+    assert(name_png);
+
+    FILE* dot = fopen(name_dot, "w");
+    if (dot == nullptr)
+        return DIFF_ERR_FILE;
+
+    GraphDumpPreable(dot);
     DumpNodeDot(root, dot);
 
     fprintf(dot, "}\n");
@@ -222,73 +267,199 @@ void GraphDump (const node_t* root, const char* name_dot, const char* name_png)
     char cmd[MAX_BUFFER] = {};
     snprintf(cmd, sizeof(cmd), "dot -Tpng %s -o %s", name_dot, name_png);
 
-    system(cmd);
+    if (system(cmd) != 0)
+        return DIFF_ERR_SYSTEM;
+
+    return DIFF_OK;
 }
 
-#define _DL Diff(node->left,  diff_var)
-#define _DR Diff(node->right, diff_var)
-#define _CL CopyNode(node->left)
-#define _CR CopyNode(node->right)
+#define _DL(out) Diff(node->left,  diff_var, (out))
+#define _DR(out) Diff(node->right, diff_var, (out))
+#define _CL(out) CopyNode(node->left,  (out))
+#define _CR(out) CopyNode(node->right, (out))
 
-node_t* Diff (const node_t* node, char diff_var)
+err_t Diff (const node_t* node, char diff_var, node_t** out)
 {
+    assert(out);
+    *out = nullptr;
+
     if (node == nullptr)
-        return nullptr;
+        return DIFF_ERR_NULL_PTR;
 
     switch(node->type)
     {
-        case NUM: return _NUM(0);
-        case VAR: return _NUM(node->value.var == diff_var ? 1 : 0);
-        case OP:  return DiffOp(node, diff_var);
+        case NUM: return _NUM(0, out);
+        case VAR: return _NUM(node->value.var == diff_var ? 1 : 0, out);
+        case OP:  return DiffOp(node, diff_var, out);
 
         default:
-            fprintf(stderr, "Error: unknown node type in Diff!\n");
-            return nullptr;
+            return DIFF_ERR_BAD_TYPE;
     }
 }
 
-node_t* DiffAdd (const node_t* node, char diff_var)
+err_t DiffAdd (const node_t* node, char diff_var, node_t** out)
 {
-    return _ADD(_DL, _DR);
-}
+    node_t* dl = nullptr;
+    node_t* dr = nullptr;
+    *out = nullptr;
 
-node_t* DiffSub (const node_t* node, char diff_var)
-{
-    return _SUB(_DL, _DR);
-}
+    err_t err = _DL(&dl);
+    if (err == DIFF_OK) err = _DR(&dr);
+    if (err == DIFF_OK) err = _ADD(dl, dr, out);
 
-node_t* DiffMul (const node_t* node, char diff_var)
-{
-    node_t* left_part  = _MULL(_DL, _CR);
-    node_t* right_part = _MULL(_CL, _DR);
-
-    return _ADD(left_part, right_part);
-}
-
-node_t* DiffDiv (const node_t* node, char diff_var)
-{
-    node_t* left_part_up  = _MULL(_DL, _CR);
-    node_t* right_part_up = _MULL(_CL, _DR); 
-    
-    node_t* numerator   = _SUB(left_part_up, right_part_up);
-    node_t* denominator = _MULL(_CR, _CR);
-
-    return _DIV(numerator, denominator);
-}
-
-node_t* DiffOp (const node_t* node, char diff_var)
-{
-    switch (node->value.op)
+    if (err != DIFF_OK)
     {
-        case ADD:  return DiffAdd(node, diff_var);
-        case SUB:  return DiffSub(node, diff_var);
-        case MULL: return DiffMul(node, diff_var);
-        case DIV:  return DiffDiv(node, diff_var);
-    
-        default:
-            fprintf(stderr, "Unknown command");
-            return nullptr;
+        DestroyNode(dl);
+        DestroyNode(dr);
     }
+
+    return err;
+}
+
+err_t DiffSub (const node_t* node, char diff_var, node_t** out)
+{
+    node_t* dl = nullptr;
+    node_t* dr = nullptr;
+    *out = nullptr;
+
+    err_t err = _DL(&dl);
+    if (err == DIFF_OK) err = _DR(&dr);
+    if (err == DIFF_OK) err = _SUB(dl, dr, out);
+
+    if (err != DIFF_OK)
+    {
+        DestroyNode(dl);
+        DestroyNode(dr);
+    }
+
+    return err;
+}
+
+err_t DiffChildren (const node_t* node, char diff_var, node_t** left, node_t** right)
+{
+    *left  = nullptr;
+    *right = nullptr;
+
+    err_t err = _DL(left);
+    if (err != DIFF_OK) return err;
+
+    err = _DR(right);
+    if (err != DIFF_OK)
+    {
+        DestroyNode(*left);
+        *left = nullptr;
+    }
+
+    return err;
+}
+
+err_t BuildRightSquare (const node_t* node, node_t** out)
+{
+    node_t* first  = nullptr;
+    node_t* second = nullptr;
+    *out = nullptr;
+
+    err_t err = _CR(&first);
+    if (err != DIFF_OK) return err;
+
+    err = _CR(&second);
+    if (err != DIFF_OK)
+    {
+        DestroyNode(first);
+        return err;
+    }
+
+    err = _MULL(first, second, out);
+    if (err != DIFF_OK)
+    {
+        DestroyNode(first);
+        DestroyNode(second);
+    }
+
+    return err;
+}
+
+err_t BuildCrossTerms (const node_t* node, char diff_var, node_t** left_term, node_t** right_term)
+{
+    node_t* diff_left  = nullptr;
+    node_t* diff_right = nullptr;
+    node_t* copy_left  = nullptr;
+    node_t* copy_right = nullptr;
+
+    *left_term  = nullptr;
+    *right_term = nullptr;
+
+    err_t err = DiffChildren(node, diff_var, &diff_left, &diff_right);
+    if (err != DIFF_OK) return err;
+
+    err = _CL(&copy_left);
+    err = _CR(&copy_right);
+    err = _MULL(diff_left, copy_right, left_term);
+    err = _MULL(copy_left, diff_right, right_term);
+    if (err != DIFF_OK)
+    {
+        DestroyNode(*left_term);               
+        *left_term = nullptr;
+        DestroyNode(copy_left);
+        DestroyNode(diff_right);
+    }
+
+    return err;
+}
+
+err_t DiffMul (const node_t* node, char diff_var, node_t** out)
+{
+    node_t* left_part  = nullptr;
+    node_t* right_part = nullptr;
+    *out = nullptr;
+
+    err_t err = BuildCrossTerms(node, diff_var, &left_part, &right_part);
+    if (err != DIFF_OK) return err;
+
+    err = _ADD(left_part, right_part, out);
+    if (err != DIFF_OK)
+    {
+        DestroyNode(left_part);
+        DestroyNode(right_part);
+    }
+
+    return err;
+}
+
+err_t DiffDiv (const node_t* node, char diff_var, node_t** out)
+{
+    node_t* left_part_up  = nullptr;
+    node_t* right_part_up = nullptr;
+    node_t* numerator     = nullptr;
+    node_t* denominator   = nullptr;
+    *out = nullptr;
+
+    err_t err = BuildCrossTerms(node, diff_var, &left_part_up, &right_part_up);
+    if (err != DIFF_OK) return err;
+
+    err = _SUB(left_part_up, right_part_up, &numerator);
+    if (err != DIFF_OK)
+    {
+        DestroyNode(left_part_up);
+        DestroyNode(right_part_up);
+        return err;
+    }
+
+    err = BuildRightSquare(node, &denominator);
+    if (err != DIFF_OK)
+    {
+        DestroyNode(numerator);
+        return err;
+    }
+
+    err = _DIV(numerator, denominator, out);
+    if (err != DIFF_OK)
+    {
+        DestroyNode(numerator);
+        DestroyNode(denominator);
+    }
+
+    return err;
 }
 
 #undef _DL
@@ -296,27 +467,49 @@ node_t* DiffOp (const node_t* node, char diff_var)
 #undef _CL
 #undef _CR
 
+err_t DiffOp (const node_t* node, char diff_var, node_t** out)
+{
+    switch (node->value.op)
+    {
+        case ADD:  return DiffAdd(node, diff_var, out);
+        case SUB:  return DiffSub(node, diff_var, out);
+        case MULL: return DiffMul(node, diff_var, out);
+        case DIV:  return DiffDiv(node, diff_var, out);
+    
+        default:
+            return DIFF_ERR_BAD_OP;
+    }
+}
+
 bool IsEqual (double a, double b)
 {
     return fabs(a - b) < EPSILON;
 }
 
-node_t* ReplaceNum (node_t* node, double val, bool* status)
+err_t ReplaceNum (node_t** node, double val, bool* status)
 {
-    DestroyNode(node);
+    node_t* new_node = nullptr;
 
+    err_t err = _NUM(val, &new_node);
+    if (err != DIFF_OK)
+        return err;
+
+    DestroyNode(*node);
+    *node   = new_node;
     *status = true;
 
-    return _NUM(val);
+    return DIFF_OK;
 }
 
-node_t* ReplaceChild (node_t* node, node_t* delete_node, node_t* connect_node, bool* status)
+err_t ReplaceChild (node_t** node, node_t* delete_node, node_t* connect_node, bool* status)
 {
     DestroyNode(delete_node);
-    free(node);
+    free(*node);
+
+    *node   = connect_node;
     *status = true;
 
-    return connect_node;
+    return DIFF_OK;
 }
 
 bool IsNum (const node_t* node, double val)
@@ -324,156 +517,225 @@ bool IsNum (const node_t* node, double val)
     return node != nullptr && node->type == NUM && IsEqual(node->value.num, val);
 }
 
-node_t* Simplify (node_t* node)
+err_t Simplify (node_t** node)
 {
+    assert(node);
+
     bool status = true;
     while (status)
     {
         status = false;
 
-        node = SimplifyConst(node, &status);
-        node = SimplifyBase (node, &status);
+        err_t err = SimplifyConst(node, &status);
+        if (err != DIFF_OK)
+            return err;
+
+        err = SimplifyBase(node, &status);
+        if (err != DIFF_OK)
+            return err;
     }
 
-    return node;
+    return DIFF_OK;
 }
 
-node_t* SimplifyConst (node_t* node, bool* status)
+err_t SimplifyConst (node_t** node, bool* status)
 {
-    if (node == nullptr || node->type != OP) return node;
+    assert(node);
 
-    node->left  = SimplifyConst(node->left,  status);
-    node->right = SimplifyConst(node->right, status);
+    if (*node == nullptr || (*node)->type != OP)
+        return DIFF_OK;
 
-    if (node->left->type != NUM || node->right->type != NUM) return node;
+    err_t err = SimplifyConst(&(*node)->left, status);
+    if (err != DIFF_OK) return err;
 
+    err = SimplifyConst(&(*node)->right, status);
+    if (err != DIFF_OK) return err;
 
-    double first_num  = node->left->value.num;
-    double second_num = node->right->value.num;
+    node_t* cur = *node;
+
+    if (cur->left == nullptr || cur->right == nullptr)
+        return DIFF_ERR_NULL_PTR;
+
+    if (cur->left->type != NUM || cur->right->type != NUM)
+        return DIFF_OK;
+
+    double first_num  = cur->left->value.num;
+    double second_num = cur->right->value.num;
     double result     = 0.0;
 
-    switch(node->value.op)
+    switch(cur->value.op)
     {
         case ADD:  result = first_num + second_num; break;
         case SUB:  result = first_num - second_num; break;
         case MULL: result = first_num * second_num; break;
         case DIV:
             if (IsEqual(second_num, 0.0))
-                return node;
+                return DIFF_OK;
             result = first_num / second_num;
             break;
         
-            default:
-            return node;
+        default:
+            return DIFF_OK;
     }
 
     return ReplaceNum(node, result, status);
 }
 
-node_t* SimplifyBase (node_t* node, bool* status)
+err_t SimplifyBase (node_t** node, bool* status)
 {
-    if (node == nullptr || node->type != OP) return node;
+    assert(node);
 
-    node->left  = SimplifyBase(node->left,  status);
-    node->right = SimplifyBase(node->right, status);
+    if (*node == nullptr || (*node)->type != OP)
+        return DIFF_OK;
 
-    switch (node->value.op)
+    err_t err = SimplifyBase(&(*node)->left, status);
+    if (err != DIFF_OK)
+        return err;
+
+    err = SimplifyBase(&(*node)->right, status);
+    if (err != DIFF_OK)
+        return err;
+
+    node_t* cur = *node;
+
+    switch (cur->value.op)
     {
     case ADD:
-        if (IsNum(node->left,  0.0)) return ReplaceChild(node, node->left, node->right, status);
-        if (IsNum(node->right, 0.0)) return ReplaceChild(node, node->right, node->left, status);
+        if (IsNum(cur->left,  0.0)) return ReplaceChild(node, cur->left,  cur->right, status);
+        if (IsNum(cur->right, 0.0)) return ReplaceChild(node, cur->right, cur->left,  status);
         break;
 
     case SUB:
-        if (IsNum(node->right, 0.0)) return ReplaceChild(node, node->right, node->left, status);
+        if (IsNum(cur->right, 0.0)) return ReplaceChild(node, cur->right, cur->left, status);
         break;
     
     case MULL:
-        if (IsNum(node->left,  0.0) || IsNum(node->right, 0.0)) return ReplaceNum(node, 0.0, status);
-        if (IsNum(node->left, 1.0))  return ReplaceChild(node, node->left, node->right, status);
-        if (IsNum(node->right, 1.0)) return ReplaceChild(node, node->right, node->left, status);
+        if (IsNum(cur->left,  0.0) || IsNum(cur->right, 0.0)) return ReplaceNum(node, 0.0, status);
+        if (IsNum(cur->left,  1.0)) return ReplaceChild(node, cur->left,  cur->right, status);
+        if (IsNum(cur->right, 1.0)) return ReplaceChild(node, cur->right, cur->left,  status);
         break;
 
     case DIV:
-        if (IsNum(node->left,  0.0)) return ReplaceNum(node, 0.0, status);
-        if (IsNum(node->right, 1.0)) return ReplaceChild(node, node->right, node->left, status);
+        if (IsNum(cur->left,  0.0)) return ReplaceNum(node, 0.0, status);
+        if (IsNum(cur->right, 1.0)) return ReplaceChild(node, cur->right, cur->left, status);
         break;
  
     default:
         break;
     }
 
-    return node;
+    return DIFF_OK;
 }
 
 void SkipSpaces (char** string)
 {
+    assert(string);
+    assert(*string);
+
     while (isspace(**string))
         (*string)++;
 }
 
-node_t* OperInfix (char oper, node_t* left, node_t* right)
+err_t OperInfix (char oper, node_t* left, node_t* right, node_t** out)
 {
+    assert(out);
+
     switch (oper)
-        {
-            case '+': return _ADD(left, right);
-            case '-': return _SUB(left, right);
-            case '*': return _MULL(left, right);
-            case '/': return _DIV(left, right);
-        
-            default:
-                fprintf(stderr, "Unknown operator: %c", oper);
-                return nullptr;
-        }
+    {
+        case '+': return _ADD(left, right, out);
+        case '-': return _SUB(left, right, out);
+        case '*': return _MULL(left, right, out);
+        case '/': return _DIV(left, right, out);
+    
+        default:
+            *out = nullptr;
+            return DIFF_ERR_BAD_OP;
+    }
 }
 
-node_t* DigitInfix (char** string)
+err_t DigitInfix (char** string, node_t** out)
 {
     char* end = nullptr;
     double val = strtod(*string, &end);
     *string = end;
 
-    return _NUM(val);
+    return _NUM(val, out);
 }
 
-node_t* AlphaInfix (char** string)
+err_t AlphaInfix (char** string, node_t** out)
 {
     char var = **string;
     (*string)++;
 
-    return _VAR(var);
+    return _VAR(var, out);
 }
 
-node_t* InfixRead (char** string)
+err_t InfixRead (char** string, node_t** out)
 {
+    assert(string);
+    assert(*string);
+    assert(out);
+
+    *out = nullptr;
+
     SkipSpaces(string);
 
     if (**string == '(')
     {
         (*string)++;
 
-        node_t* left = InfixRead(string);
+        node_t* left  = nullptr;
+        node_t* right = nullptr;
+
+        err_t err = InfixRead(string, &left);
+        if (err != DIFF_OK)
+            return err;
+
         SkipSpaces(string);
 
         char oper = **string;
+        if (oper == '\0')
+        {
+            DestroyNode(left);
+            return DIFF_ERR_SYNTAX;
+        }
         (*string)++;
 
-        node_t* right = InfixRead(string);
+        err = InfixRead(string, &right);
+        if (err != DIFF_OK)
+        {
+            DestroyNode(left);
+            return err;
+        }
+
         SkipSpaces(string);
 
-        if (**string == ')') (*string)++;
+        if (**string != ')')
+        {
+            DestroyNode(left);
+            DestroyNode(right);
+            return DIFF_ERR_SYNTAX;
+        }
+        (*string)++;
 
-        return OperInfix(oper, left, right);
+        err = OperInfix(oper, left, right, out);
+        if (err != DIFF_OK)
+        {
+            DestroyNode(left);
+            DestroyNode(right);
+        }
+
+        return err;
     }
 
-    if (isdigit(**string)) return DigitInfix(string);
+    if (isdigit(**string)) return DigitInfix(string, out);
 
-    if (isalpha(**string)) return AlphaInfix(string);
+    if (isalpha(**string)) return AlphaInfix(string, out);
 
-    return nullptr;
+    return DIFF_ERR_SYNTAX;
 }
 
-void SetVar (var_array_t* array, char name, double value)
+err_t SetVar (var_array_t* array, char name, double value)
 {
     assert(array);
 
@@ -482,76 +744,85 @@ void SetVar (var_array_t* array, char name, double value)
         if (array->items[i].name == name)
         {
             array->items[i].value = value;
-            return;
+            return DIFF_OK;
         }
     }
 
-    if (array->count < MAX_VARS)
-    {
-        array->items[array->count].value = value;
-        array->items[array->count].name  = name;
-        array->count++;
-    }
-    else
-        fprintf(stderr, "Error push %c to array, becouse overflow array! Max: %d", 
-                name, MAX_VARS);
+    if (array->count >= MAX_VARS)
+        return DIFF_ERR_VAR_OVERFLOW;
+
+    array->items[array->count].value = value;
+    array->items[array->count].name  = name;
+    array->count++;
+
+    return DIFF_OK;
 }
 
-double GetVar (var_array_t* array, char name)
+err_t GetVar (var_array_t* array, char name, double* out)
 {
     assert(array);
+    assert(out);
 
     for (int i = 0; i < MAX_VARS; i++)
     {
         if (array->items[i].name == name)
         {
-            return array->items[i].value;
+            *out = array->items[i].value;
+            return DIFF_OK;
         }
     }
 
-    fprintf(stderr, "No such variable in array: '%c'", name);
-    return NAN; 
+    return DIFF_ERR_NO_VAR;
 }
 
-double SolveTree (node_t* node, var_array_t* array)
+err_t SolveTree (node_t* node, var_array_t* array, double* out)
 {
     assert(node);
     assert(array);
+    assert(out);
 
     switch (node->type)
     {
-    case NUM: return node->value.num;
-    case VAR: return GetVar(array, node->value.var);
-    case OP:  return SolverOp(node, array);
+    case NUM:
+        *out = node->value.num;
+        return DIFF_OK;
+
+    case VAR: return GetVar(array, node->value.var, out);
+    case OP:  return SolverOp(node, array, out);
     
     default:
-        fprintf(stderr, "Error: unknown node type in SolveTree!\n");
-        return NAN;
+        return DIFF_ERR_BAD_TYPE;
     }
 }
 
-double SolverOp (node_t* node, var_array_t* array)
+err_t SolverOp (node_t* node, var_array_t* array, double* out)
 {
-    double left  = SolveTree(node->left, array);
-    double right = SolveTree(node->right, array);
+    double left  = 0.0;
+    double right = 0.0;
+
+    err_t err = SolveTree(node->left, array, &left);
+    if (err != DIFF_OK)
+        return err;
+
+    err = SolveTree(node->right, array, &right);
+    if (err != DIFF_OK)
+        return err;
     
     switch (node->value.op)
     {
-        case ADD:  return left + right;
-        case SUB:  return left - right;
-        case MULL: return left * right;
+        case ADD:  *out = left + right; return DIFF_OK;
+        case SUB:  *out = left - right; return DIFF_OK;
+        case MULL: *out = left * right; return DIFF_OK;
         case DIV:
         {
             if (IsEqual(right, 0.0)) 
-            {
-                fprintf(stderr, "Incorrect div to null");
-                return NAN;
-            }
-            return left / right;
+                return DIFF_ERR_DIV_ZERO;
+
+            *out = left / right;
+            return DIFF_OK;
         }
     
     default:
-        fprintf(stderr, "Incorrect operator in SolverOp!");
-        return NAN;
+        return DIFF_ERR_BAD_OP;
     }
 }

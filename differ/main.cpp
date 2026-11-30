@@ -8,19 +8,35 @@ int main (int argc, const char* argv[])
     FileInfo fileinfo = {};
     fileinfo = GetFileInfo(argc, argv);
 
-    char* string = fileinfo.buffer;
-    node_t* node_node = InfixRead(&string);
+    if (fileinfo.buffer == nullptr)
+    {
+        fprintf(stderr, "Cannot read input file\n");
+        return 1;
+    }
 
-    node_node = Diff(node_node, 'x');
-    
-    node_node = Simplify(node_node);
+    char*   string    = fileinfo.buffer;
+    node_t* tree      = nullptr;
+    node_t* diff_tree = nullptr;
+    double  result    = 0.0;
 
-    SetVar(&array, 'x', 5);
-    printf("Result: %g", SolveTree(node_node, &array));
+    err_t err = InfixRead(&string, &tree);
 
-    GraphDump(node_node, "dump.dot", "dump.png");
+    if (err == DIFF_OK) err = Diff(tree, 'x', &diff_tree);
+    if (err == DIFF_OK) err = Simplify(&diff_tree);
 
-    DumpToFile(node_node, "out.txt");
+    if (err == DIFF_OK) err = SetVar(&array, 'x', 5);
+    if (err == DIFF_OK) err = SolveTree(diff_tree, &array, &result);
+    if (err == DIFF_OK) printf("Result: %g", result);
 
-    DestroyNode(node_node);
+    if (err == DIFF_OK) err = GraphDump(diff_tree, "dump.dot", "dump.png");
+    if (err == DIFF_OK) err = DumpToFile(diff_tree, "out.txt");
+
+    if (err != DIFF_OK)
+        fprintf(stderr, "Error: %s\n", ErrToStr(err));
+
+    DestroyNode(tree);
+    DestroyNode(diff_tree);
+    free(fileinfo.buffer);
+
+    return err == DIFF_OK ? 0 : 1;
 }
