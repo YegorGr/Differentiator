@@ -10,30 +10,32 @@
 #include <assert.h>
 #include <errno.h>
 
-struct Label;
+enum err_open_t 
+{
+    IS_OK = 0,
+    ERROR_FILE_NAME,
+    ERROR_FILE_OPEN,
+    ERROR_FILE_CLOSE,
+    ERROR_ARGC_COUNT,
+    ERROR_FILE_GET_DESCRIPTOR,
+    ERROR_FILE_GET_SIZE,
+    ERROR_FILE_COPY_TO_BUFFER,
+    ERROR_FILE_READ,
 
-#define HINT    "\x1b[93m"            //!< Sand color (yellow but light yellow)
-#define SUCCESS "\x1b[38;5;46m"       //!< Bright green color (specially for success)
-#define BOLD    "\x1b[1m"             //!< Very fat (like me)
-#define RESET   "\x1b[0m"             //!< To reset style
-#define PART_C  "\x1b[38;5;203m"      //!< Bright red color
+};
 
-typedef struct {
-    int     descriptor;
-    size_t  size_array;
-    size_t  size_code;
-    ssize_t  real_size;
-    char*   buffer;
-    char*   true_buffer;
-    FILE*   file;
-    Label*  LabelsPtr;
-    int     index;
-} FileInfo;
+struct file_info 
+{
+    char*       buffer;
+    size_t      size_array;
+    FILE*       file;
+};
 
-int      OpenAndGetName  (int argc, const char** argv);
-FileInfo GetFileInfo     (int argc, const char** argv);
+const char* OpenErrToStr   (err_open_t err);
 
-char*    GetFileName     (void);
-int      OpenFile        (const char* filename);
-size_t   FileSize        (int descriptor);
-char*    CopyFromFile    (int descriptor, size_t size_array, FileInfo* data);
+err_open_t GetFileInfo     (int argc, const char** argv, file_info* file_struct);
+err_open_t PutInFileInfo   (file_info* file_struct);
+err_open_t GetFileSize     (file_info* file_struct);
+err_open_t CopyFileToBuff  (file_info* file_struct);
+
+void       DestroyFileInfo (file_info* file_struct);

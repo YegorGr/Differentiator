@@ -71,6 +71,7 @@ err_t DumpToFile (const node_t* node, const char* filename)
         return DIFF_ERR_FILE;
 
     err_t err = DumpInfix(node, out);
+    fprintf(out, "$");
 
     fclose(out);
     return err;
@@ -627,113 +628,104 @@ err_t SimplifyBase (node_t** node, bool* status)
     return DIFF_OK;
 }
 
-void SkipSpaces (char** string)
-{
-    assert(string);
-    assert(*string);
+// err_t OperInfix (char oper, node_t* left, node_t* right, node_t** out)
+// {
+//     assert(out);
 
-    while (isspace(**string))
-        (*string)++;
-}
-
-err_t OperInfix (char oper, node_t* left, node_t* right, node_t** out)
-{
-    assert(out);
-
-    switch (oper)
-    {
-        case '+': return _ADD(left, right, out);
-        case '-': return _SUB(left, right, out);
-        case '*': return _MULL(left, right, out);
-        case '/': return _DIV(left, right, out);
+//     switch (oper)
+//     {
+//         case '+': return _ADD(left, right, out);
+//         case '-': return _SUB(left, right, out);
+//         case '*': return _MULL(left, right, out);
+//         case '/': return _DIV(left, right, out);
     
-        default:
-            *out = nullptr;
-            return DIFF_ERR_BAD_OP;
-    }
-}
+//         default:
+//             *out = nullptr;
+//             return DIFF_ERR_BAD_OP;
+//     }
+// }
 
-err_t DigitInfix (char** string, node_t** out)
-{
-    char* end = nullptr;
-    double val = strtod(*string, &end);
-    *string = end;
+// err_t DigitInfix (char** string, node_t** out)
+// {
+//     char* end = nullptr;
+//     double val = strtod(*string, &end);
+//     *string = end;
 
-    return _NUM(val, out);
-}
+//     return _NUM(val, out);
+// }
 
-err_t AlphaInfix (char** string, node_t** out)
-{
-    char var = **string;
-    (*string)++;
+// err_t AlphaInfix (char** string, node_t** out)
+// {
+//     char var = **string;
+//     (*string)++;
 
-    return _VAR(var, out);
-}
+//     return _VAR(var, out);
+// }
 
-err_t InfixRead (char** string, node_t** out)
-{
-    assert(string);
-    assert(*string);
-    assert(out);
+// err_t InfixRead (char** string, node_t** out)
+// {
+//     assert(string);
+//     assert(*string);
+//     assert(out);
 
-    *out = nullptr;
+//     *out = nullptr;
 
-    SkipSpaces(string);
+//     SkipSpaces(string);
 
-    if (**string == '(')
-    {
-        (*string)++;
+//     if (**string == '(')
+//     {
+//         (*string)++;
 
-        node_t* left  = nullptr;
-        node_t* right = nullptr;
+//         node_t* left  = nullptr;
+//         node_t* right = nullptr;
 
-        err_t err = InfixRead(string, &left);
-        if (err != DIFF_OK)
-            return err;
+//         err_t err = InfixRead(string, &left);
+//         if (err != DIFF_OK)
+//             return err;
 
-        SkipSpaces(string);
+//         SkipSpaces(string);
 
-        char oper = **string;
-        if (oper == '\0')
-        {
-            DestroyNode(left);
-            return DIFF_ERR_SYNTAX;
-        }
-        (*string)++;
+//         char oper = **string;
+//         if (oper == '\0')
+//         {
+//             DestroyNode(left);
+//             return DIFF_ERR_SYNTAX;
+//         }
+//         (*string)++;
 
-        err = InfixRead(string, &right);
-        if (err != DIFF_OK)
-        {
-            DestroyNode(left);
-            return err;
-        }
+//         err = InfixRead(string, &right);
+//         if (err != DIFF_OK)
+//         {
+//             DestroyNode(left);
+//             return err;
+//         }
 
-        SkipSpaces(string);
+//         SkipSpaces(string);
 
-        if (**string != ')')
-        {
-            DestroyNode(left);
-            DestroyNode(right);
-            return DIFF_ERR_SYNTAX;
-        }
-        (*string)++;
+//         if (**string != ')')
+//         {
+//             DestroyNode(left);
+//             DestroyNode(right);
+//             return DIFF_ERR_SYNTAX;
+//         }
+//         (*string)++;
 
-        err = OperInfix(oper, left, right, out);
-        if (err != DIFF_OK)
-        {
-            DestroyNode(left);
-            DestroyNode(right);
-        }
+//         err = OperInfix(oper, left, right, out);
+//         if (err != DIFF_OK)
+//         {
+//             DestroyNode(left);
+//             DestroyNode(right);
+//         }
 
-        return err;
-    }
+//         return err;
+//     }
 
-    if (isdigit(**string)) return DigitInfix(string, out);
+//     if (isdigit(**string)) return DigitInfix(string, out);
 
-    if (isalpha(**string)) return AlphaInfix(string, out);
+//     if (isalpha(**string)) return AlphaInfix(string, out);
 
-    return DIFF_ERR_SYNTAX;
-}
+//     return DIFF_ERR_SYNTAX;
+// }
 
 err_t SetVar (var_array_t* array, char name, double value)
 {
@@ -826,3 +818,4 @@ err_t SolverOp (node_t* node, var_array_t* array, double* out)
         return DIFF_ERR_BAD_OP;
     }
 }
+

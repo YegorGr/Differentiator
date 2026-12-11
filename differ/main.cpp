@@ -1,12 +1,13 @@
 #include "differ.h"
 #include "fileinfo.h"
+#include "parser.h"
 
 int main (int argc, const char* argv[])
 {
     var_array_t array = {};
 
-    FileInfo fileinfo = {};
-    fileinfo = GetFileInfo(argc, argv);
+    file_info fileinfo  = {};
+    err_open_t err_open = GetFileInfo(argc, argv, &fileinfo);
 
     if (fileinfo.buffer == nullptr)
     {
@@ -14,12 +15,12 @@ int main (int argc, const char* argv[])
         return 1;
     }
 
-    char*   string    = fileinfo.buffer;
-    node_t* tree      = nullptr;
-    node_t* diff_tree = nullptr;
-    double  result    = 0.0;
+    const char* string = fileinfo.buffer;
+    node_t* tree       = nullptr;
+    node_t* diff_tree  = nullptr;
+    double  result     = 0.0;
 
-    err_t err = InfixRead(&string, &tree);
+    err_t err = GetG(&string, &tree);
 
     if (err == DIFF_OK) err = Diff(tree, 'x', &diff_tree);
     if (err == DIFF_OK) err = Simplify(&diff_tree);

@@ -123,11 +123,10 @@ err_t Simplify       (node_t** node);
 err_t SimplifyConst  (node_t** node, bool* status);
 err_t SimplifyBase   (node_t** node, bool* status);
 
-void  SkipSpaces (char** string);
-err_t OperInfix  (char oper, node_t* left, node_t* right, node_t** out);
-err_t DigitInfix (char** string, node_t** out);
-err_t AlphaInfix (char** string, node_t** out);
-err_t InfixRead  (char** string, node_t** out);
+// err_t OperInfix  (char oper, node_t* left, node_t* right, node_t** out);
+// err_t DigitInfix (char** string, node_t** out);
+// err_t AlphaInfix (char** string, node_t** out);
+// err_t InfixRead  (char** string, node_t** out);
 
 err_t SetVar     (var_array_t* array, char name, double value);
 err_t GetVar     (var_array_t* array, char name, double* out);

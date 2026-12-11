@@ -1,111 +1,112 @@
 #include "fileinfo.h"
 
-#include <stdio.h>
-#include <stdlib.h>
-#include <ctype.h>
-#include <string.h>
-#include <sys/stat.h>
-#include <unistd.h>
-#include <fcntl.h>
-#include <assert.h>
-#include <errno.h>
-
-int OpenAndGetName (int argc, const char** argv)
+const char* OpenErrToStr (err_open_t err)
 {
-    int descriptor = -1;
-
-    if (argc >= 2)
-        descriptor = OpenFile(argv[1]);
-    else 
+    switch (err)
     {
-        char* filename = GetFileName();
-        descriptor     = OpenFile(filename);
-        free(filename);
+        case IS_OK:                      return "ok";
+        case ERROR_FILE_NAME:            return "incorrect file name";
+        case ERROR_FILE_OPEN:            return "cannot open file";
+        case ERROR_FILE_CLOSE:           return "cannot close file";
+        case ERROR_ARGC_COUNT:           return "file name is not given";
+        case ERROR_FILE_GET_DESCRIPTOR:  return "cannot get file descriptor";
+        case ERROR_FILE_GET_SIZE:        return "cannot get file size (or file is empty)";
+        case ERROR_FILE_COPY_TO_BUFFER:  return "no memory for file buffer";
+        case ERROR_FILE_READ:            return "cannot read file";
+        default:                         return "unknown error";
+    }
+}
+
+err_open_t GetFileInfo (int argc, const char** argv, file_info* file_struct)
+{
+    assert(file_struct);
+    assert(argv);
+
+    if (argc < 2)
+        return ERROR_ARGC_COUNT;
+
+    file_struct->file = fopen(argv[1], "r");
+    if (file_struct->file == nullptr)
+        return ERROR_FILE_OPEN;
+
+    err_open_t err = PutInFileInfo(file_struct);
+
+    int close_result  = fclose(file_struct->file);
+    file_struct->file = nullptr;
+
+    if (err != IS_OK)
+    {
+        DestroyFileInfo(file_struct);
+        return err;
     }
 
-    return descriptor;
-}
-
-FileInfo GetFileInfo (int argc, const char** argv)
-{
-    FileInfo data = {};
-
-    data.descriptor = OpenAndGetName (argc, argv);
-    data.size_array = FileSize       (data.descriptor);
-    data.buffer     = CopyFromFile   (data.descriptor, data.size_array, &data);
-
-    close(data.descriptor);
-
-    return data;
-}
-
-char* GetFileName(void)
-{
-    const int MAXNAME = 256;
-    const int MAXTRIES = 3;
-    int tries = 0;
-
-    char* filename = (char*) calloc(MAXNAME, sizeof(char));
-
-    printf(HINT "\nWrite the file name for sorting the lines.");
-
-    while(tries < MAXTRIES)
+    if (close_result != 0)
     {
-        printf(HINT "\nTries left: %d" HINT
-              "\nFilename (" SUCCESS "name.txt" HINT "): " RESET, MAXTRIES - tries);
-
-        if (fgets(filename, MAXNAME, stdin) != NULL)
-        {
-            filename[strcspn(filename, "\r\n")] = '\0';
-            return filename;
-        }
-
-        tries++;
+        DestroyFileInfo(file_struct);
+        return ERROR_FILE_CLOSE;
     }
 
-    return NULL;
+    return IS_OK;
 }
 
-int OpenFile (const char* filename) 
+err_open_t PutInFileInfo (file_info* file_struct)
 {
-    int descriptor = open(filename, O_RDONLY);
+    assert(file_struct);
 
-    if (descriptor == -1)
-    {
-        fprintf(stderr, PART_C "\n%s" RESET, strerror(errno));
-        return -1;
-    }
+    err_open_t err = IS_OK;
 
-    return descriptor;
+    if ((err = GetFileSize   (file_struct)) != IS_OK) return err;
+    if ((err = CopyFileToBuff(file_struct)) != IS_OK) return err;
+
+    return err;
 }
 
-size_t FileSize (int descriptor)
+void DestroyFileInfo (file_info* file_struct)
 {
-    assert(descriptor != -1);
+    assert(file_struct);
+
+    free(file_struct->buffer);
+
+    if (file_struct->file != nullptr)
+        fclose(file_struct->file);
+
+    file_struct->buffer     = nullptr;
+    file_struct->file       = nullptr;
+    file_struct->size_array = 0;
+}
+
+err_open_t GetFileSize (file_info* file_struct)
+{
+    assert(file_struct);
+    assert(file_struct->file);
 
     struct stat mystat = {};
-    fstat(descriptor, &mystat);
+    int descriptor     = fileno(file_struct->file);
 
-    size_t size_array = mystat.st_size + 2;
+    if (descriptor == -1) return ERROR_FILE_GET_DESCRIPTOR;
 
-    return size_array;
+    if (fstat(descriptor, &mystat) == -1) return ERROR_FILE_GET_SIZE;
+
+    size_t size_array = mystat.st_size + 1;
+
+    if (size_array <= 1) return ERROR_FILE_GET_SIZE;
+
+    file_struct->size_array = size_array;
+
+    return IS_OK;
 }
 
-char* CopyFromFile (int descriptor, size_t size_array, FileInfo* data)
+err_open_t CopyFileToBuff (file_info* file_struct)
 {
-    char* buffer = (char*) (calloc(size_array, sizeof(char)));
+    assert(file_struct);
+    assert(file_struct->file);
 
-    ssize_t n    = read(descriptor, buffer, size_array);
+    char* buffer = (char*) calloc(file_struct->size_array, sizeof(char));
+    if (buffer == nullptr) return ERROR_FILE_COPY_TO_BUFFER;
 
-    if (n < 0) 
-    { 
-        free(buffer); 
-        return NULL; 
-    }
+    fread(buffer, sizeof(char), file_struct->size_array - 1, file_struct->file);
 
-    data->real_size = n;
+    file_struct->buffer = buffer;
 
-    memset(&buffer[data->real_size], 0, size_array - data->real_size);
-
-    return buffer;
+    return IS_OK;
 }
