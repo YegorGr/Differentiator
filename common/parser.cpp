@@ -39,7 +39,7 @@ err_t GetE (const char** str, node_t** out)
         (*str)++;
 
         node_t* right = nullptr;
-        err_t err = GetT(str, &right);
+        err = GetT(str, &right);
         if (err != DIFF_OK) return err;
 
         node_t* parent = nullptr;
@@ -99,7 +99,7 @@ err_t GetP (const char** str, node_t** out)
     if (**str == '(')
     {
         (*str)++;
-
+    
         err_t err = GetE(str, out);
         if (err != DIFF_OK) return err;
 

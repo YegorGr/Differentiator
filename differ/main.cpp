@@ -9,6 +9,9 @@ int main (int argc, const char* argv[])
     file_info fileinfo  = {};
     err_open_t err_open = GetFileInfo(argc, argv, &fileinfo);
 
+    if (err_open != OPEN_OK)
+        free(fileinfo.buffer);
+
     if (fileinfo.buffer == nullptr)
     {
         fprintf(stderr, "Cannot read input file\n");
