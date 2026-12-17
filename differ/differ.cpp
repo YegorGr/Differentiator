@@ -1,5 +1,9 @@
 #include "differ.h"
-#include "texfunc.h"
+
+#ifdef LATEX
+    #include "texfunc.h"
+#endif
+
 const char* ErrToStr (err_t err)
 {
     switch (err)
@@ -28,7 +32,7 @@ err_t NewNode (type_n type, val_t value, node_t* left_node, node_t* right_node, 
     if (left_node == right_node && left_node != nullptr)
         return DIFF_ERR_SAME_CHILD;
 
-    node_t* ptr = (node_t*) calloc (1, sizeof(node_t));
+    node_t* ptr = (node_t*) calloc(1, sizeof(node_t));
     if (ptr == nullptr)
         return DIFF_ERR_NO_MEMORY;
 
@@ -89,7 +93,7 @@ err_t DumpInfix (const node_t* node, FILE* out)
     {
         case OP:
             return PrintOp(node, out);
-        
+
         case NUM:
             fprintf(out, "%g", node->value.num);
             return DIFF_OK;
@@ -117,7 +121,6 @@ err_t PrintOp (const node_t* node, FILE* out)
         fprintf(out, "%s(", sym);
         err_t err = DumpInfix(node->right, out);
         fprintf(out, ")");
-
         return err;
     }
 
@@ -146,7 +149,7 @@ const char* OpToStr (cmd_n oper)
         case SUB:  return "-";
         case MULL: return "*";
         case DIV:  return "/";
-        //TODO case POW:  return "^";
+        //TODO case POW: return "^";
         case SIN:  return "sin";
         case COS:  return "cos";
         default:   return nullptr;
@@ -200,16 +203,15 @@ err_t CopyNode (const node_t* node, node_t** out)
         fprintf((dot), "    node_%p [shape=Mrecord, style=filled, fillcolor=\"%s\", "           \
                        "label=\"{ { %s | " val_fmt " } | Ptr: %p | "                            \
                        "{ <left> Ptr(L): %p | <right> Ptr(R): %p } }\"];\n",                    \
-                       (node), (color), (type_str), (val), (node), (node->left), (node->right)) 
+                       (node), (color), (type_str), (val), (node), (node->left), (node->right))
     #define PRINT_NODE_LABEL(dot, node_parent, node_connect)                                    \
-        fprintf((dot), "    node_%p:left -> node_%p \n", (node_parent), (node_connect));        
+        fprintf((dot), "    node_%p:left -> node_%p \n", (node_parent), (node_connect));
 #else
     #define PRINT_NODE(dot, node, color, type_str, val_fmt, val)                                \
         fprintf((dot), "    node_%p [shape=Mrecord, style=filled, fillcolor=\"%s\", "           \
                        "label=\"{ %s | " val_fmt " }\"];\n", (node), (color), (type_str), (val))
     #define PRINT_NODE_LABEL(dot, node_parent, node_connect)                                    \
-            fprintf((dot), "    node_%p -> node_%p \n", (node_parent), (node_connect));
-
+        fprintf((dot), "    node_%p -> node_%p \n", (node_parent), (node_connect));
 #endif
 
 void DumpNodeDot (const node_t* node, FILE* dot)
@@ -253,13 +255,11 @@ void DumpNodeDot (const node_t* node, FILE* dot)
 void GraphDumpPreable (FILE* dot)
 {
     fprintf(dot, "digraph Tree {\n");
-
     fprintf(dot, "    rankdir=TB;\n");
     fprintf(dot, "    nodesep=0.5;\n");
     fprintf(dot, "    ranksep=0.8;\n");
     fprintf(dot, "    splines=curved;\n");
     fprintf(dot, "    node [fontname=\"Arial\"];\n");
-
 }
 
 err_t GraphDump (const node_t* root, const char* name_dot, const char* name_png)
@@ -286,12 +286,12 @@ err_t GraphDump (const node_t* root, const char* name_dot, const char* name_png)
     return DIFF_OK;
 }
 
-#define _DL(out) Diff(node->left,  diff_var, (out))
-#define _DR(out) Diff(node->right, diff_var, (out))
+#define _DL(out) Diff(node->left,  diff_var, (out) LATEX_ARG(tex))
+#define _DR(out) Diff(node->right, diff_var, (out) LATEX_ARG(tex))
 #define _CL(out) CopyNode(node->left,  (out))
 #define _CR(out) CopyNode(node->right, (out))
 
-err_t Diff (const node_t* node, char diff_var, node_t** out)
+err_t Diff (const node_t* node, char diff_var, node_t** out LATEX_PARAM)
 {
     assert(out);
     *out = nullptr;
@@ -299,18 +299,23 @@ err_t Diff (const node_t* node, char diff_var, node_t** out)
     if (node == nullptr)
         return DIFF_ERR_NULL_PTR;
 
-    switch(node->type)
+    ON_LATEX(
+        if (node->type == OP)
+            LatexAddStep(tex, node, nullptr);
+    )
+
+    switch (node->type)
     {
         case NUM: return _NUM(0, out);
         case VAR: return _NUM(node->value.var == diff_var ? 1 : 0, out);
-        case OP:  return DiffOp(node, diff_var, out);
+        case OP:  return DiffOp(node, diff_var, out LATEX_ARG(tex));
 
         default:
             return DIFF_ERR_BAD_TYPE;
     }
 }
 
-err_t DiffAdd (const node_t* node, char diff_var, node_t** out)
+err_t DiffAdd (const node_t* node, char diff_var, node_t** out LATEX_PARAM)
 {
     node_t* dl = nullptr;
     node_t* dr = nullptr;
@@ -329,7 +334,7 @@ err_t DiffAdd (const node_t* node, char diff_var, node_t** out)
     return err;
 }
 
-err_t DiffSub (const node_t* node, char diff_var, node_t** out)
+err_t DiffSub (const node_t* node, char diff_var, node_t** out LATEX_PARAM)
 {
     node_t* dl = nullptr;
     node_t* dr = nullptr;
@@ -348,7 +353,7 @@ err_t DiffSub (const node_t* node, char diff_var, node_t** out)
     return err;
 }
 
-err_t DiffChildren (const node_t* node, char diff_var, node_t** left, node_t** right)
+err_t DiffChildren (const node_t* node, char diff_var, node_t** left, node_t** right LATEX_PARAM)
 {
     *left  = nullptr;
     *right = nullptr;
@@ -392,7 +397,7 @@ err_t BuildRightSquare (const node_t* node, node_t** out)
     return err;
 }
 
-err_t BuildCrossTerms (const node_t* node, char diff_var, node_t** left_term, node_t** right_term)
+err_t BuildCrossTerms (const node_t* node, char diff_var, node_t** left_term, node_t** right_term LATEX_PARAM)
 {
     node_t* diff_left  = nullptr;
     node_t* diff_right = nullptr;
@@ -402,17 +407,26 @@ err_t BuildCrossTerms (const node_t* node, char diff_var, node_t** left_term, no
     *left_term  = nullptr;
     *right_term = nullptr;
 
-    err_t err = DiffChildren(node, diff_var, &diff_left, &diff_right);
+    err_t err = DiffChildren(node, diff_var, &diff_left, &diff_right LATEX_ARG(tex));
     if (err != DIFF_OK) return err;
 
     err = _CL(&copy_left);
-    err = _CR(&copy_right);
-    err = _MULL(diff_left, copy_right, left_term);
-    err = _MULL(copy_left, diff_right, right_term);
+    if (err == DIFF_OK) err = _CR(&copy_right);
+    if (err == DIFF_OK) err = _MULL(diff_left, copy_right, left_term);
+    if (err == DIFF_OK) err = _MULL(copy_left, diff_right, right_term);
+
     if (err != DIFF_OK)
     {
-        DestroyNode(*left_term);               
-        *left_term = nullptr;
+        if (*left_term != nullptr)
+        {
+            DestroyNode(*left_term);
+            *left_term = nullptr;
+        }
+        else
+        {
+            DestroyNode(diff_left);
+            DestroyNode(copy_right);
+        }
         DestroyNode(copy_left);
         DestroyNode(diff_right);
     }
@@ -420,13 +434,13 @@ err_t BuildCrossTerms (const node_t* node, char diff_var, node_t** left_term, no
     return err;
 }
 
-err_t DiffMul (const node_t* node, char diff_var, node_t** out)
+err_t DiffMul (const node_t* node, char diff_var, node_t** out LATEX_PARAM)
 {
     node_t* left_part  = nullptr;
     node_t* right_part = nullptr;
     *out = nullptr;
 
-    err_t err = BuildCrossTerms(node, diff_var, &left_part, &right_part);
+    err_t err = BuildCrossTerms(node, diff_var, &left_part, &right_part LATEX_ARG(tex));
     if (err != DIFF_OK) return err;
 
     err = _ADD(left_part, right_part, out);
@@ -439,7 +453,7 @@ err_t DiffMul (const node_t* node, char diff_var, node_t** out)
     return err;
 }
 
-err_t DiffDiv (const node_t* node, char diff_var, node_t** out)
+err_t DiffDiv (const node_t* node, char diff_var, node_t** out LATEX_PARAM)
 {
     node_t* left_part_up  = nullptr;
     node_t* right_part_up = nullptr;
@@ -447,7 +461,7 @@ err_t DiffDiv (const node_t* node, char diff_var, node_t** out)
     node_t* denominator   = nullptr;
     *out = nullptr;
 
-    err_t err = BuildCrossTerms(node, diff_var, &left_part_up, &right_part_up);
+    err_t err = BuildCrossTerms(node, diff_var, &left_part_up, &right_part_up LATEX_ARG(tex));
     if (err != DIFF_OK) return err;
 
     err = _SUB(left_part_up, right_part_up, &numerator);
@@ -475,34 +489,54 @@ err_t DiffDiv (const node_t* node, char diff_var, node_t** out)
     return err;
 }
 
-err_t DiffSin (const node_t* node, char diff_var, node_t** out)
+err_t DiffSin (const node_t* node, char diff_var, node_t** out LATEX_PARAM)
 {
     node_t* arg_copy = nullptr;
     node_t* cos_node = nullptr;
     node_t* d_arg    = nullptr;
+    *out = nullptr;
 
     err_t err = _CR(&arg_copy);
     if (err == DIFF_OK) err = _COS(arg_copy, &cos_node);
     if (err == DIFF_OK) err = _DR(&d_arg);
     if (err == DIFF_OK) err = _MULL(cos_node, d_arg, out);
 
+    if (err != DIFF_OK)
+    {
+        DestroyNode(cos_node != nullptr ? cos_node : arg_copy);
+        DestroyNode(d_arg);
+    }
+
     return err;
 }
 
-err_t DiffCos (const node_t* node, char diff_var, node_t** out)
+err_t DiffCos (const node_t* node, char diff_var, node_t** out LATEX_PARAM)
 {
     node_t* arg_copy = nullptr;
     node_t* sin_node = nullptr;
     node_t* d_arg    = nullptr;
     node_t* neg_sin  = nullptr;
     node_t* new_num  = nullptr;
+    *out = nullptr;
 
     err_t err = _CR(&arg_copy);
     if (err == DIFF_OK) err = _SIN(arg_copy, &sin_node);
-    if (err == DIFF_OK) err = _NUM(-1, &new_num);
+    if (err == DIFF_OK) err = _NUM(-1.0, &new_num);
     if (err == DIFF_OK) err = _MULL(sin_node, new_num, &neg_sin);
     if (err == DIFF_OK) err = _DR(&d_arg);
     if (err == DIFF_OK) err = _MULL(neg_sin, d_arg, out);
+
+    if (err != DIFF_OK)
+    {
+        if (neg_sin != nullptr)
+            DestroyNode(neg_sin);
+        else
+        {
+            DestroyNode(sin_node != nullptr ? sin_node : arg_copy);
+            DestroyNode(new_num);
+        }
+        DestroyNode(d_arg);
+    }
 
     return err;
 }
@@ -512,24 +546,28 @@ err_t DiffCos (const node_t* node, char diff_var, node_t** out)
 #undef _CL
 #undef _CR
 
-err_t DiffOp (const node_t* node, char diff_var, node_t** out)
+err_t DiffOp (const node_t* node, char diff_var, node_t** out LATEX_PARAM)
 {
     switch (node->value.op)
     {
-        case ADD:  return DiffAdd(node, diff_var, out);
-        case SUB:  return DiffSub(node, diff_var, out);
-        case MULL: return DiffMul(node, diff_var, out);
-        case DIV:  return DiffDiv(node, diff_var, out);
-        case SIN:  return DiffSin(node, diff_var, out);
-        case COS:  return DiffCos(node, diff_var, out);
+        case ADD:  return DiffAdd(node, diff_var, out LATEX_ARG(tex));
+        case SUB:  return DiffSub(node, diff_var, out LATEX_ARG(tex));
+        case MULL: return DiffMul(node, diff_var, out LATEX_ARG(tex));
+        case DIV:  return DiffDiv(node, diff_var, out LATEX_ARG(tex));
+        case SIN:  return DiffSin(node, diff_var, out LATEX_ARG(tex));
+        case COS:  return DiffCos(node, diff_var, out LATEX_ARG(tex));
         default:   return DIFF_ERR_BAD_OP;
     }
 }
 
-err_t DiffN (const node_t* node, char diff_var, int order, node_t** out)
+err_t DiffN (const node_t* node, char diff_var, int order, node_t** out LATEX_PARAM)
 {
     assert(node);
     assert(out);
+    *out = nullptr;
+
+    if (order < 0)
+        return DIFF_ERR_BAD_OP;
 
     node_t* cur = nullptr;
     err_t err = CopyNode(node, &cur);
@@ -539,18 +577,30 @@ err_t DiffN (const node_t* node, char diff_var, int order, node_t** out)
     {
         node_t* next = nullptr;
 
-        err = Diff(cur, diff_var, &next);
+        err = Diff(cur, diff_var, &next LATEX_ARG(tex));
         DestroyNode(cur);
 
-        if (err != DIFF_OK) 
+        if (err != DIFF_OK)
             return err;
-        
-        err = Simplify(&next);
-        if (err != DIFF_OK) 
+
+        ON_LATEX(
+            char raw_header[64] = {};
+            snprintf(raw_header, sizeof(raw_header), "Сырая производная порядка %d:", i + 1);
+            LatexAddStep(tex, next, raw_header);
+        )
+
+        err = Simplify(&next LATEX_ARG(tex));
+        if (err != DIFF_OK)
         {
             DestroyNode(next);
             return err;
         }
+
+        ON_LATEX(
+            char header[64] = {};
+            snprintf(header, sizeof(header), "После упрощения (порядок %d):", i + 1);
+            LatexAddStep(tex, next, header);
+        )
 
         cur = next;
     }
@@ -558,6 +608,7 @@ err_t DiffN (const node_t* node, char diff_var, int order, node_t** out)
     *out = cur;
     return DIFF_OK;
 }
+
 bool IsEqual (double a, double b)
 {
     return fabs(a - b) < EPSILON;
@@ -594,22 +645,34 @@ bool IsNum (const node_t* node, double val)
     return node != nullptr && node->type == NUM && IsEqual(node->value.num, val);
 }
 
-err_t Simplify (node_t** node)
+err_t Simplify (node_t** node LATEX_PARAM)
 {
     assert(node);
 
     bool status = true;
     while (status)
     {
-        status = false;
-
-        err_t err = SimplifyConst(node, &status);
+        bool const_changed = false;
+        err_t err = SimplifyConst(node, &const_changed);
         if (err != DIFF_OK)
             return err;
 
-        err = SimplifyBase(node, &status);
+        ON_LATEX(
+            if (const_changed)
+                LatexAddStep(tex, *node, "После свертки констант:");
+        )
+
+        bool base_changed = false;
+        err = SimplifyBase(node, &base_changed);
         if (err != DIFF_OK)
             return err;
+
+        ON_LATEX(
+            if (base_changed)
+                LatexAddStep(tex, *node, "После базовых упрощений:");
+        )
+
+        status = const_changed || base_changed;
     }
 
     return DIFF_OK;
@@ -640,7 +703,7 @@ err_t SimplifyConst (node_t** node, bool* status)
     double second_num = cur->right->value.num;
     double result     = 0.0;
 
-    switch(cur->value.op)
+    switch (cur->value.op)
     {
         case ADD:  result = first_num + second_num; break;
         case SUB:  result = first_num - second_num; break;
@@ -650,7 +713,7 @@ err_t SimplifyConst (node_t** node, bool* status)
                 return DIFF_OK;
             result = first_num / second_num;
             break;
-        
+
         case SIN:
         case COS:
         default:
@@ -679,31 +742,30 @@ err_t SimplifyBase (node_t** node, bool* status)
 
     switch (cur->value.op)
     {
-    case ADD:
-        if (IsNum(cur->left,  0.0)) return ReplaceChild(node, cur->left,  cur->right, status);
-        if (IsNum(cur->right, 0.0)) return ReplaceChild(node, cur->right, cur->left,  status);
-        break;
+        case ADD:
+            if (IsNum(cur->left,  0.0)) return ReplaceChild(node, cur->left,  cur->right, status);
+            if (IsNum(cur->right, 0.0)) return ReplaceChild(node, cur->right, cur->left,  status);
+            break;
 
-    case SUB:
-        if (IsNum(cur->right, 0.0)) return ReplaceChild(node, cur->right, cur->left, status);
-        break;
-    
-    case MULL:
-        if (IsNum(cur->left,  0.0) || IsNum(cur->right, 0.0)) return ReplaceNum(node, 0.0, status);
-        if (IsNum(cur->left,  1.0)) return ReplaceChild(node, cur->left,  cur->right, status);
-        if (IsNum(cur->right, 1.0)) return ReplaceChild(node, cur->right, cur->left,  status);
-        break;
+        case SUB:
+            if (IsNum(cur->right, 0.0)) return ReplaceChild(node, cur->right, cur->left, status);
+            break;
 
-    case DIV:
-        if (IsNum(cur->left,  0.0)) return ReplaceNum(node, 0.0, status);
-        if (IsNum(cur->right, 1.0)) return ReplaceChild(node, cur->right, cur->left, status);
-        break;
+        case MULL:
+            if (IsNum(cur->left,  0.0) || IsNum(cur->right, 0.0)) return ReplaceNum(node, 0.0, status);
+            if (IsNum(cur->left,  1.0)) return ReplaceChild(node, cur->left,  cur->right, status);
+            if (IsNum(cur->right, 1.0)) return ReplaceChild(node, cur->right, cur->left,  status);
+            break;
 
-    case SIN:
-    case COS:
- 
-    default:
-        break;
+        case DIV:
+            if (IsNum(cur->left,  0.0)) return ReplaceNum(node, 0.0, status);
+            if (IsNum(cur->right, 1.0)) return ReplaceChild(node, cur->right, cur->left, status);
+            break;
+
+        case SIN:
+        case COS:
+        default:
+            break;
     }
 
     return DIFF_OK;
@@ -777,15 +839,15 @@ err_t SolveTree (node_t* node, var_array_t* array, double* out)
 
     switch (node->type)
     {
-    case NUM:
-        *out = node->value.num;
-        return DIFF_OK;
+        case NUM:
+            *out = node->value.num;
+            return DIFF_OK;
 
-    case VAR: return GetVar(array, node->value.var, out);
-    case OP:  return SolverOp(node, array, out);
-    
-    default:
-        return DIFF_ERR_BAD_TYPE;
+        case VAR: return GetVar(array, node->value.var, out);
+        case OP:  return SolverOp(node, array, out);
+
+        default:
+            return DIFF_ERR_BAD_TYPE;
     }
 }
 
@@ -798,7 +860,6 @@ err_t SolverOp (node_t* node, var_array_t* array, double* out)
     if (!IsUnaryOp(node->value.op))
     {
         err = SolveTree(node->left, array, &left);
-
         if (err != DIFF_OK)
             return err;
     }
@@ -806,32 +867,27 @@ err_t SolverOp (node_t* node, var_array_t* array, double* out)
     err = SolveTree(node->right, array, &right);
     if (err != DIFF_OK)
         return err;
-    
+
     switch (node->value.op)
     {
         case ADD:  *out = left + right; return DIFF_OK;
         case SUB:  *out = left - right; return DIFF_OK;
         case MULL: *out = left * right; return DIFF_OK;
         case DIV:
-        {
-            if (IsEqual(right, 0.0)) 
+            if (IsEqual(right, 0.0))
                 return DIFF_ERR_DIV_ZERO;
-
             *out = left / right;
             return DIFF_OK;
-        }
+
         case SIN:  *out = sin(right); return DIFF_OK;
         case COS:  *out = cos(right); return DIFF_OK;
-    
-    default:
-        return DIFF_ERR_BAD_OP;
+
+        default:
+            return DIFF_ERR_BAD_OP;
     }
 }
 
-bool IsUnaryOp(cmd_n op)
+bool IsUnaryOp (cmd_n op)
 {
-    if (op == SIN || op == COS)
-        return true;
-
-    return false;
+    return (op == SIN || op == COS);
 }

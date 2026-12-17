@@ -7,6 +7,16 @@
 #include <string.h>
 #include <ctype.h>
 
+#ifdef LATEX
+    #define ON_LATEX(...)   __VA_ARGS__
+    #define LATEX_PARAM     , FILE* tex
+    #define LATEX_ARG(tex)  , (tex)
+#else
+    #define ON_LATEX(...)
+    #define LATEX_PARAM
+    #define LATEX_ARG(tex)
+#endif
+
 #define _VAR(x, out)        NewVar(x, (out))
 #define _NUM(n, out)        NewNum(n, (out))
 
@@ -109,21 +119,19 @@ void  GraphDumpPreable (FILE* dot);
 err_t GraphDump        (const node_t* root, const char* name_dot, const char* name_png);
 void  DumpNodeDot      (const node_t* node, FILE* dot);
 
-err_t Diff    (const node_t* node, char diff_var, node_t** out);
-err_t DiffAdd (const node_t* node, char diff_var, node_t** out);
-err_t DiffSub (const node_t* node, char diff_var, node_t** out);
-err_t DiffMul (const node_t* node, char diff_var, node_t** out);
-err_t DiffDiv (const node_t* node, char diff_var, node_t** out);
-err_t DiffOp  (const node_t* node, char diff_var, node_t** out);
+err_t Diff    (const node_t* node, char diff_var, node_t** out LATEX_PARAM);
+err_t DiffAdd (const node_t* node, char diff_var, node_t** out LATEX_PARAM);
+err_t DiffSub (const node_t* node, char diff_var, node_t** out LATEX_PARAM);
+err_t DiffMul (const node_t* node, char diff_var, node_t** out LATEX_PARAM);
+err_t DiffDiv (const node_t* node, char diff_var, node_t** out LATEX_PARAM);
+err_t DiffOp  (const node_t* node, char diff_var, node_t** out LATEX_PARAM);
 
-err_t DiffSin  (const node_t* node, char diff_var, node_t** out);
-err_t DiffCos  (const node_t* node, char diff_var, node_t** out);
-err_t DiffPow  (const node_t* node, char diff_var, node_t** out);
-err_t DiffN    (const node_t* node, char diff_var, int order, node_t** out);
+err_t DiffSin (const node_t* node, char diff_var, node_t** out LATEX_PARAM);
+err_t DiffCos (const node_t* node, char diff_var, node_t** out LATEX_PARAM);
+err_t DiffN   (const node_t* node, char diff_var, int order, node_t** out LATEX_PARAM);
 
-err_t DiffChildren     (const node_t* node, char diff_var, node_t** left, node_t** right);
-err_t BuildCrossTerms  (const node_t* node, char diff_var, node_t** left_term, node_t** right_term);
-err_t BuildRightSquare (const node_t* node, node_t** out);
+err_t DiffChildren    (const node_t* node, char diff_var, node_t** left, node_t** right LATEX_PARAM);
+err_t BuildCrossTerms (const node_t* node, char diff_var, node_t** left_term, node_t** right_term LATEX_PARAM);
 
 const char* OpToStr  (cmd_n oper);
 
@@ -132,7 +140,7 @@ bool  IsEqual        (double a, double b);
 err_t ReplaceNum     (node_t** node, double val, bool* status);
 err_t ReplaceChild   (node_t** node, node_t* delete_node, node_t* connect_node, bool* status);
 
-err_t Simplify           (node_t** node);
+err_t Simplify           (node_t** node LATEX_PARAM);
 err_t SimplifyConst      (node_t** node, bool* status);
 err_t SimplifyUnaryConst (node_t** node, bool* status);
 err_t SimplifyBase       (node_t** node, bool* status);

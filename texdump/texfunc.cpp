@@ -1,5 +1,7 @@
 #include <time.h>
-#include "differ.h"
+#include "texfunc.h"
+
+static void PrintLatexNode (const node_t* node, FILE* out);
 
 static const char* PHRASES[] = {
     "Китайские дети решают такое в уме, но DDX качки долго думают над следующем преобразованием: ",
@@ -93,4 +95,36 @@ static void PrintLatexNode (const node_t* node, FILE* out)
 
         default: break;
     }
+}
+
+void LatexTitlePage (FILE* tex)
+{
+    if (tex == nullptr) return;
+
+    fprintf(tex,
+            "\\begin{titlepage}\n"
+            "    \\centering\n"
+            "    {\\large МФТИ лав \\par}\n"
+            "    \\vspace{0.3cm}\n"
+            "    \\rule{\\linewidth}{0.5mm} \\\\[0.5cm]\n"
+            "    {\\Huge \\bfseries Символьное дифференцирование \\par}\n"
+            "    \\vspace{0.4cm}\n"
+            "    {\\LARGE Программа тренировок $\\dfrac{d}{dx}$ (DDX) \\par}\n"
+            "    \\vspace{0.3cm}\n"
+            "    \\rule{\\linewidth}{0.5mm} \\\\[1.0cm]\n"
+            "    {\\large \\textit{Тариф INFINITY офп мальчики} \\par}\n"
+            "    \\vspace{1.0cm}\n");
+
+    fprintf(tex,
+            "    \\begin{quote}\n"
+            "        \\centering\n"
+            "        \\textit{«Если слишком часто брать $\\frac{d}{dx}$, то пупу }"
+            "    \\end{quote}\n"
+            "    \\vfill\n"
+            "    \\begin{flushright}\n"
+            "        \\large\n"
+            "        \\textbf{Выполнил:} Гришин Егор \\\\\n"
+            "        \\textit{Статус:} девушки нет\n"
+            "    \\end{flushright}\n"
+            "\\end{titlepage}\n\n");
 }

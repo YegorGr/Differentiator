@@ -26,15 +26,27 @@ int main (int argc, const char* argv[])
 
     err_t err = GetG(&string, &tree);
 
+    ON_LATEX(
+        FILE* tex = LatexBegin("report.tex");
+        LatexTitlePage(tex);
+        if (err == DIFF_OK)
+            LatexAddStep(tex, tree, "Исходное выражение:");
+    )
+
     int order = 2; 
-    if (err == DIFF_OK) err = DiffN(tree, 'x', order, &diff_tree);
+    if (err == DIFF_OK) err = DiffN(tree, 'x', order, &diff_tree LATEX_ARG(tex));
 
     if (err == DIFF_OK) err = SetVar(&array, 'x', 0.5); 
     if (err == DIFF_OK) err = SolveTree(diff_tree, &array, &result);
     if (err == DIFF_OK) printf("Result: %g\n", result);
 
     if (err == DIFF_OK) err = GraphDump(diff_tree, "dump.dot", "dump.png");
-    if (err == DIFF_OK) err = LatexDump(tree, diff_tree, order, "report.tex");
+
+    ON_LATEX(
+        LatexAddStep(tex, diff_tree, "Итоговая упрощённая производная:");
+        LatexEnd(tex, "report.tex");
+    )
+    
     if (err != DIFF_OK)
         fprintf(stderr, "Error: %s\n", ErrToStr(err));
 
