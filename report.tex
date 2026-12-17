@@ -1,0 +1,125 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath}
+\begin{document}
+
+\begin{titlepage}
+    \centering
+    {\large МФТИ лав \par}
+    \vspace{0.3cm}
+    \rule{\linewidth}{0.5mm} \\[0.5cm]
+    {\Huge \bfseries Символьное дифференцирование \par}
+    \vspace{0.4cm}
+    {\LARGE Программа тренировок $\dfrac{d}{dx}$ (DDX) \par}
+    \vspace{0.3cm}
+    \rule{\linewidth}{0.5mm} \\[1.0cm]
+    {\large \textit{Тариф INFINITY офп мальчики} \par}
+    \vspace{1.0cm}
+    \begin{quote}
+        \centering
+        \textit{«Если слишком часто брать $\frac{d}{dx}$, то пупу }    \end{quote}
+    \vfill
+    \begin{flushright}
+        \large
+        \textbf{Выполнил:} Гришин Егор \\
+        \textit{Статус:} девушки нет
+    \end{flushright}
+\end{titlepage}
+
+Исходное выражение:
+\begin{equation}
+    (\sin(x) \cdot x + 5 \cdot 9 \cdot \cos(20))
+\end{equation}
+
+Неуд по дискрану это нормально, главное уметь преобразовывать вот такие очевидные вещи:
+\begin{equation}
+    (\sin(x) \cdot x + 5 \cdot 9 \cdot \cos(20))
+\end{equation}
+
+Китайские дети решают такое в уме, но DDX качки долго думают над следующем преобразованием: 
+\begin{equation}
+    \sin(x) \cdot x
+\end{equation}
+
+Параллельно делая несколько подхов на руки и ноги можно заметить следующее: 
+\begin{equation}
+    \sin(x)
+\end{equation}
+
+Параллельно делая несколько подхов на руки и ноги можно заметить следующее: 
+\begin{equation}
+    5 \cdot 9 \cdot \cos(20)
+\end{equation}
+
+Для simple людей из DDX очевидно следующее:
+\begin{equation}
+    5 \cdot 9
+\end{equation}
+
+Довольно очевидно для многих обладателей абонемента INFINITY DDX следующее выражение: 
+\begin{equation}
+    \cos(20)
+\end{equation}
+
+Сырая производная порядка 1:
+\begin{equation}
+    ((\cos(x) \cdot 1 \cdot x + \sin(x) \cdot 1) + ((0 \cdot 9 + 5 \cdot 0) \cdot \cos(20) + 5 \cdot 9 \cdot \sin(20) \cdot -1 \cdot 0))
+\end{equation}
+
+После свертки констант:
+\begin{equation}
+    ((\cos(x) \cdot 1 \cdot x + \sin(x) \cdot 1) + 0)
+\end{equation}
+
+После базовых упрощений:
+\begin{equation}
+    (\cos(x) \cdot x + \sin(x))
+\end{equation}
+
+После упрощения (порядок 1):
+\begin{equation}
+    (\cos(x) \cdot x + \sin(x))
+\end{equation}
+
+Параллельно делая несколько подхов на руки и ноги можно заметить следующее: 
+\begin{equation}
+    (\cos(x) \cdot x + \sin(x))
+\end{equation}
+
+Довольно очевидно для многих обладателей абонемента INFINITY DDX следующее выражение: 
+\begin{equation}
+    \cos(x) \cdot x
+\end{equation}
+
+Забавно смотреть как качок не может решить эот пример: 
+\begin{equation}
+    \cos(x)
+\end{equation}
+
+Для simple людей из DDX очевидно следующее:
+\begin{equation}
+    \sin(x)
+\end{equation}
+
+Сырая производная порядка 2:
+\begin{equation}
+    ((\sin(x) \cdot -1 \cdot 1 \cdot x + \cos(x) \cdot 1) + \cos(x) \cdot 1)
+\end{equation}
+
+После базовых упрощений:
+\begin{equation}
+    ((\sin(x) \cdot -1 \cdot x + \cos(x)) + \cos(x))
+\end{equation}
+
+После упрощения (порядок 2):
+\begin{equation}
+    ((\sin(x) \cdot -1 \cdot x + \cos(x)) + \cos(x))
+\end{equation}
+
+Итоговая упрощённая производная:
+\begin{equation}
+    ((\sin(x) \cdot -1 \cdot x + \cos(x)) + \cos(x))
+\end{equation}
+
+\end{document}

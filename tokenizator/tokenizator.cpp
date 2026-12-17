@@ -4,6 +4,7 @@
 #include <string.h>
 
 #include "linker.h"
+#include "parser.h"
 
 err_token_t CreateNodeToken (token_t** new_token, token_t* last_token, token_type_t type, 
                             val_t val, size_t pos)
@@ -103,7 +104,7 @@ err_token_t Tokenize (const char* str, token_t** out)
             return err;
         }
 
-        MoveTailHead(&head, &tail, &new_token);
+        //!SECTION MoveTail(&head, &tail, &new_token);
     }
 
     token_t* end_token = nullptr;

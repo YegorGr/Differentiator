@@ -1,4 +1,5 @@
 #include "differ.h"
+#include "texfunc.h"
 
 #ifdef LATEX
     #include "texfunc.h"
@@ -371,7 +372,7 @@ err_t DiffChildren (const node_t* node, char diff_var, node_t** left, node_t** r
     return err;
 }
 
-err_t BuildRightSquare (const node_t* node, node_t** out)
+err_t BuildRightSquare (const node_t* node, node_t** out LATEX_PARAM)
 {
     node_t* first  = nullptr;
     node_t* second = nullptr;
@@ -388,6 +389,11 @@ err_t BuildRightSquare (const node_t* node, node_t** out)
     }
 
     err = _MULL(first, second, out);
+
+    ON_LATEX (
+        LatexAddStep(tex, node, nullptr);
+    )
+
     if (err != DIFF_OK)
     {
         DestroyNode(first);
@@ -472,7 +478,7 @@ err_t DiffDiv (const node_t* node, char diff_var, node_t** out LATEX_PARAM)
         return err;
     }
 
-    err = BuildRightSquare(node, &denominator);
+    err = BuildRightSquare(node, &denominator ON_LATEX(, tex));
     if (err != DIFF_OK)
     {
         DestroyNode(numerator);

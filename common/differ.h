@@ -130,8 +130,10 @@ err_t DiffSin (const node_t* node, char diff_var, node_t** out LATEX_PARAM);
 err_t DiffCos (const node_t* node, char diff_var, node_t** out LATEX_PARAM);
 err_t DiffN   (const node_t* node, char diff_var, int order, node_t** out LATEX_PARAM);
 
-err_t DiffChildren    (const node_t* node, char diff_var, node_t** left, node_t** right LATEX_PARAM);
-err_t BuildCrossTerms (const node_t* node, char diff_var, node_t** left_term, node_t** right_term LATEX_PARAM);
+err_t DiffChildren     (const node_t* node, char diff_var, node_t** left, node_t** right LATEX_PARAM);
+err_t BuildCrossTerms  (const node_t* node, char diff_var, node_t** left_term, node_t** right_term LATEX_PARAM);
+err_t BuildRightSquare (const node_t* node, node_t** out LATEX_PARAM);
+
 
 const char* OpToStr  (cmd_n oper);
 
