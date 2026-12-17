@@ -1,5 +1,5 @@
 #include "differ.h"
-
+#include "texfunc.h"
 const char* ErrToStr (err_t err)
 {
     switch (err)
@@ -112,6 +112,15 @@ err_t PrintOp (const node_t* node, FILE* out)
     if (sym == nullptr)
         return DIFF_ERR_BAD_OP;
 
+    if (IsUnaryOp(node->value.op))
+    {
+        fprintf(out, "%s(", sym);
+        err_t err = DumpInfix(node->right, out);
+        fprintf(out, ")");
+
+        return err;
+    }
+
     fprintf(out, "(");
 
     err_t err = DumpInfix(node->left, out);
@@ -137,6 +146,9 @@ const char* OpToStr (cmd_n oper)
         case SUB:  return "-";
         case MULL: return "*";
         case DIV:  return "/";
+        //TODO case POW:  return "^";
+        case SIN:  return "sin";
+        case COS:  return "cos";
         default:   return nullptr;
     }
 }
@@ -463,6 +475,38 @@ err_t DiffDiv (const node_t* node, char diff_var, node_t** out)
     return err;
 }
 
+err_t DiffSin (const node_t* node, char diff_var, node_t** out)
+{
+    node_t* arg_copy = nullptr;
+    node_t* cos_node = nullptr;
+    node_t* d_arg    = nullptr;
+
+    err_t err = _CR(&arg_copy);
+    if (err == DIFF_OK) err = _COS(arg_copy, &cos_node);
+    if (err == DIFF_OK) err = _DR(&d_arg);
+    if (err == DIFF_OK) err = _MULL(cos_node, d_arg, out);
+
+    return err;
+}
+
+err_t DiffCos (const node_t* node, char diff_var, node_t** out)
+{
+    node_t* arg_copy = nullptr;
+    node_t* sin_node = nullptr;
+    node_t* d_arg    = nullptr;
+    node_t* neg_sin  = nullptr;
+    node_t* new_num  = nullptr;
+
+    err_t err = _CR(&arg_copy);
+    if (err == DIFF_OK) err = _SIN(arg_copy, &sin_node);
+    if (err == DIFF_OK) err = _NUM(-1, &new_num);
+    if (err == DIFF_OK) err = _MULL(sin_node, new_num, &neg_sin);
+    if (err == DIFF_OK) err = _DR(&d_arg);
+    if (err == DIFF_OK) err = _MULL(neg_sin, d_arg, out);
+
+    return err;
+}
+
 #undef _DL
 #undef _DR
 #undef _CL
@@ -476,12 +520,44 @@ err_t DiffOp (const node_t* node, char diff_var, node_t** out)
         case SUB:  return DiffSub(node, diff_var, out);
         case MULL: return DiffMul(node, diff_var, out);
         case DIV:  return DiffDiv(node, diff_var, out);
-    
-        default:
-            return DIFF_ERR_BAD_OP;
+        case SIN:  return DiffSin(node, diff_var, out);
+        case COS:  return DiffCos(node, diff_var, out);
+        default:   return DIFF_ERR_BAD_OP;
     }
 }
 
+err_t DiffN (const node_t* node, char diff_var, int order, node_t** out)
+{
+    assert(node);
+    assert(out);
+
+    node_t* cur = nullptr;
+    err_t err = CopyNode(node, &cur);
+    if (err != DIFF_OK) return err;
+
+    for (int i = 0; i < order; i++)
+    {
+        node_t* next = nullptr;
+
+        err = Diff(cur, diff_var, &next);
+        DestroyNode(cur);
+
+        if (err != DIFF_OK) 
+            return err;
+        
+        err = Simplify(&next);
+        if (err != DIFF_OK) 
+        {
+            DestroyNode(next);
+            return err;
+        }
+
+        cur = next;
+    }
+
+    *out = cur;
+    return DIFF_OK;
+}
 bool IsEqual (double a, double b)
 {
     return fabs(a - b) < EPSILON;
@@ -554,8 +630,8 @@ err_t SimplifyConst (node_t** node, bool* status)
 
     node_t* cur = *node;
 
-    if (cur->left == nullptr || cur->right == nullptr)
-        return DIFF_ERR_NULL_PTR;
+    if (IsUnaryOp(cur->value.op))
+        return SimplifyUnaryConst(node, status);
 
     if (cur->left->type != NUM || cur->right->type != NUM)
         return DIFF_OK;
@@ -575,6 +651,8 @@ err_t SimplifyConst (node_t** node, bool* status)
             result = first_num / second_num;
             break;
         
+        case SIN:
+        case COS:
         default:
             return DIFF_OK;
     }
@@ -620,6 +698,9 @@ err_t SimplifyBase (node_t** node, bool* status)
         if (IsNum(cur->left,  0.0)) return ReplaceNum(node, 0.0, status);
         if (IsNum(cur->right, 1.0)) return ReplaceChild(node, cur->right, cur->left, status);
         break;
+
+    case SIN:
+    case COS:
  
     default:
         break;
@@ -628,104 +709,25 @@ err_t SimplifyBase (node_t** node, bool* status)
     return DIFF_OK;
 }
 
-// err_t OperInfix (char oper, node_t* left, node_t* right, node_t** out)
-// {
-//     assert(out);
+err_t SimplifyUnaryConst (node_t** node, bool* status)
+{
+    assert(node);
+    assert(*node);
 
-//     switch (oper)
-//     {
-//         case '+': return _ADD(left, right, out);
-//         case '-': return _SUB(left, right, out);
-//         case '*': return _MULL(left, right, out);
-//         case '/': return _DIV(left, right, out);
-    
-//         default:
-//             *out = nullptr;
-//             return DIFF_ERR_BAD_OP;
-//     }
-// }
+    node_t* cur = *node;
 
-// err_t DigitInfix (char** string, node_t** out)
-// {
-//     char* end = nullptr;
-//     double val = strtod(*string, &end);
-//     *string = end;
+    if (cur->right == nullptr || cur->right->type != NUM)
+        return DIFF_OK;
 
-//     return _NUM(val, out);
-// }
+    double arg    = cur->right->value.num;
+    double result = 0.0;
 
-// err_t AlphaInfix (char** string, node_t** out)
-// {
-//     char var = **string;
-//     (*string)++;
+    if      (cur->value.op == SIN) result = sin(arg);
+    else if (cur->value.op == COS) result = cos(arg);
+    else                           return DIFF_OK;
 
-//     return _VAR(var, out);
-// }
-
-// err_t InfixRead (char** string, node_t** out)
-// {
-//     assert(string);
-//     assert(*string);
-//     assert(out);
-
-//     *out = nullptr;
-
-//     SkipSpaces(string);
-
-//     if (**string == '(')
-//     {
-//         (*string)++;
-
-//         node_t* left  = nullptr;
-//         node_t* right = nullptr;
-
-//         err_t err = InfixRead(string, &left);
-//         if (err != DIFF_OK)
-//             return err;
-
-//         SkipSpaces(string);
-
-//         char oper = **string;
-//         if (oper == '\0')
-//         {
-//             DestroyNode(left);
-//             return DIFF_ERR_SYNTAX;
-//         }
-//         (*string)++;
-
-//         err = InfixRead(string, &right);
-//         if (err != DIFF_OK)
-//         {
-//             DestroyNode(left);
-//             return err;
-//         }
-
-//         SkipSpaces(string);
-
-//         if (**string != ')')
-//         {
-//             DestroyNode(left);
-//             DestroyNode(right);
-//             return DIFF_ERR_SYNTAX;
-//         }
-//         (*string)++;
-
-//         err = OperInfix(oper, left, right, out);
-//         if (err != DIFF_OK)
-//         {
-//             DestroyNode(left);
-//             DestroyNode(right);
-//         }
-
-//         return err;
-//     }
-
-//     if (isdigit(**string)) return DigitInfix(string, out);
-
-//     if (isalpha(**string)) return AlphaInfix(string, out);
-
-//     return DIFF_ERR_SYNTAX;
-// }
+    return ReplaceNum(node, result, status);
+}
 
 err_t SetVar (var_array_t* array, char name, double value)
 {
@@ -791,10 +793,15 @@ err_t SolverOp (node_t* node, var_array_t* array, double* out)
 {
     double left  = 0.0;
     double right = 0.0;
+    err_t err    = DIFF_OK;
 
-    err_t err = SolveTree(node->left, array, &left);
-    if (err != DIFF_OK)
-        return err;
+    if (!IsUnaryOp(node->value.op))
+    {
+        err = SolveTree(node->left, array, &left);
+
+        if (err != DIFF_OK)
+            return err;
+    }
 
     err = SolveTree(node->right, array, &right);
     if (err != DIFF_OK)
@@ -813,9 +820,18 @@ err_t SolverOp (node_t* node, var_array_t* array, double* out)
             *out = left / right;
             return DIFF_OK;
         }
+        case SIN:  *out = sin(right); return DIFF_OK;
+        case COS:  *out = cos(right); return DIFF_OK;
     
     default:
         return DIFF_ERR_BAD_OP;
     }
 }
 
+bool IsUnaryOp(cmd_n op)
+{
+    if (op == SIN || op == COS)
+        return true;
+
+    return false;
+}

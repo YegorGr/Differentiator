@@ -15,6 +15,11 @@
 #define _MULL(a, b, out)    NewOp(MULL, (a), (b), (out))
 #define _DIV(a, b, out)     NewOp(DIV,  (a), (b), (out))
 
+#define _SIN(arg, out)      NewOp(SIN, nullptr, (arg), (out))
+#define _COS(arg, out)      NewOp(COS, nullptr, (arg), (out))
+ 
+#define _POW(a, b, out)     NewOp(POW, (a), (b), (out))
+
 const int MAX_VARS   = 8;
 const int MAX_BUFFER = 256;
 const double EPSILON = 1e-7;
@@ -44,6 +49,9 @@ enum cmd_n
     SUB,
     MULL,
     DIV,
+    //TODO POW,
+    SIN,
+    COS,
 };
 
 union val_t
@@ -85,9 +93,9 @@ enum err_t
 
 const char* ErrToStr (err_t err);
 
-err_t   NewNode     (type_n type, val_t value, node_t* left_node, node_t* right_node, node_t** out);
-void    DestroyNode (node_t* node);
-err_t   CopyNode    (const node_t* node, node_t** out);
+err_t NewNode     (type_n type, val_t value, node_t* left_node, node_t* right_node, node_t** out);
+void  DestroyNode (node_t* node);
+err_t CopyNode    (const node_t* node, node_t** out);
 
 err_t NewNum (double num, node_t** out);
 err_t NewVar (char var,   node_t** out);
@@ -108,28 +116,31 @@ err_t DiffMul (const node_t* node, char diff_var, node_t** out);
 err_t DiffDiv (const node_t* node, char diff_var, node_t** out);
 err_t DiffOp  (const node_t* node, char diff_var, node_t** out);
 
+err_t DiffSin  (const node_t* node, char diff_var, node_t** out);
+err_t DiffCos  (const node_t* node, char diff_var, node_t** out);
+err_t DiffPow  (const node_t* node, char diff_var, node_t** out);
+err_t DiffN    (const node_t* node, char diff_var, int order, node_t** out);
+
 err_t DiffChildren     (const node_t* node, char diff_var, node_t** left, node_t** right);
 err_t BuildCrossTerms  (const node_t* node, char diff_var, node_t** left_term, node_t** right_term);
 err_t BuildRightSquare (const node_t* node, node_t** out);
 
-const char* OpToStr    (cmd_n oper);
+const char* OpToStr  (cmd_n oper);
 
 bool  IsNum          (const node_t* node, double val);
 bool  IsEqual        (double a, double b);
 err_t ReplaceNum     (node_t** node, double val, bool* status);
 err_t ReplaceChild   (node_t** node, node_t* delete_node, node_t* connect_node, bool* status);
 
-err_t Simplify       (node_t** node);
-err_t SimplifyConst  (node_t** node, bool* status);
-err_t SimplifyBase   (node_t** node, bool* status);
+err_t Simplify           (node_t** node);
+err_t SimplifyConst      (node_t** node, bool* status);
+err_t SimplifyUnaryConst (node_t** node, bool* status);
+err_t SimplifyBase       (node_t** node, bool* status);
 
-// err_t OperInfix  (char oper, node_t* left, node_t* right, node_t** out);
-// err_t DigitInfix (char** string, node_t** out);
-// err_t AlphaInfix (char** string, node_t** out);
-// err_t InfixRead  (char** string, node_t** out);
+err_t SetVar        (var_array_t* array, char name, double value);
+err_t GetVar        (var_array_t* array, char name, double* out);
 
-err_t SetVar     (var_array_t* array, char name, double value);
-err_t GetVar     (var_array_t* array, char name, double* out);
+err_t SolverOp      (node_t* node, var_array_t* array, double* out);
+err_t SolveTree     (node_t* node, var_array_t* array, double* out);
 
-err_t SolverOp   (node_t* node, var_array_t* array, double* out);
-err_t SolveTree  (node_t* node, var_array_t* array, double* out);
+bool  IsUnaryOp     (cmd_n op);

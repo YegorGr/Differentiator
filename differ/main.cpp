@@ -1,6 +1,7 @@
 #include "differ.h"
 #include "fileinfo.h"
 #include "parser.h"
+#include "texfunc.h"
 
 int main (int argc, const char* argv[])
 {
@@ -25,16 +26,15 @@ int main (int argc, const char* argv[])
 
     err_t err = GetG(&string, &tree);
 
-    if (err == DIFF_OK) err = Diff(tree, 'x', &diff_tree);
-    if (err == DIFF_OK) err = Simplify(&diff_tree);
+    int order = 2; 
+    if (err == DIFF_OK) err = DiffN(tree, 'x', order, &diff_tree);
 
-    if (err == DIFF_OK) err = SetVar(&array, 'x', 5);
+    if (err == DIFF_OK) err = SetVar(&array, 'x', 0.5); 
     if (err == DIFF_OK) err = SolveTree(diff_tree, &array, &result);
-    if (err == DIFF_OK) printf("Result: %g", result);
+    if (err == DIFF_OK) printf("Result: %g\n", result);
 
     if (err == DIFF_OK) err = GraphDump(diff_tree, "dump.dot", "dump.png");
-    if (err == DIFF_OK) err = DumpToFile(diff_tree, "out.txt");
-
+    if (err == DIFF_OK) err = LatexDump(tree, diff_tree, order, "report.tex");
     if (err != DIFF_OK)
         fprintf(stderr, "Error: %s\n", ErrToStr(err));
 

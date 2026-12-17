@@ -113,7 +113,7 @@ err_t GetP (const char** str, node_t** out)
     }
 
     if (isdigit(**str)) return GetN(str, out);
-    if (isalpha(**str)) return GetV(str, out); 
+    if (isalpha(**str)) return GetF(str, out); 
 
     return DIFF_ERR_SYNTAX;
 }
@@ -136,7 +136,7 @@ err_t GetN (const char** str, node_t** out)
     return _NUM(val, out);
 }
 
-err_t GetV(const char** str, node_t** out)
+err_t GetF(const char** str, node_t** out)
 {
     assert(str);
     assert(*str);
@@ -146,10 +146,52 @@ err_t GetV(const char** str, node_t** out)
 
     if (!isalpha(**str)) return SyntaxError(str, out);
 
-    char var = **str;
-    (*str)++;
+    char name[MAX_LEN_NAME] = {};
+    size_t len = 0;
 
-    return _VAR(var, out);
+    while (isalpha(**str) && len < sizeof(name) - 1)
+    {
+        name[len] = **str;
+        len++;
+        (*str)++;
+    }
+    name[len] = '\0';
+
+    SkipSpaces(str);
+
+    if (**str == '(')
+    {
+        (*str)++;
+
+        node_t* arg = nullptr;
+        err_t err = GetE(str, &arg);
+        if (err != DIFF_OK) return err;
+
+        SkipSpaces(str);
+        if (**str != ')')
+        {
+            DestroyNode(arg);
+            return SyntaxError(str, out);
+        }
+        (*str)++; 
+
+        if      (strcasecmp(name, "sin") == 0) err = _SIN(arg, out);
+        else if (strcasecmp(name, "cos") == 0) err = _COS(arg, out);
+        else                                   return SyntaxError(str, out);
+ 
+        if (err != DIFF_OK) 
+        {
+            DestroyNode(arg);
+            return err;
+        }
+
+        return DIFF_OK;
+    }
+
+    if (len == 1)
+        return _VAR(name[0], out);
+
+    return SyntaxError(str, out);
 }
 
 err_t SyntaxError (const char** str, node_t** out)
