@@ -89,7 +89,7 @@ static err_t WriteScript (const gnuplot_t* gnuplot)
             "set xlabel '%c'\n"
             "set ylabel 'y'\n"
             "set grid\n"
-            "set zeroaxis linecolor rgb '#444444' lw 1.0\n"
+            "set zeroaxis linecolor rgb '#444444' linewidth 1.0\n"
             "set key top left box opaque\n"
             "set xrange [%.6f:%.6f]\n"
             "set yrange [%.6f:%.6f]\n"

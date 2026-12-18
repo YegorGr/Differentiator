@@ -54,10 +54,10 @@ int main (int argc, const char* argv[])
     {
         { "plot_data.dat", "plot.gp", "plot.png" },
         { tree, taylor_real_tree, taylor_tree },
-        { point_x0 - 1, point_x0 + 1 },
+        { point_x0 - 0.5, point_x0 + 0.5 },
         { 0.0, 0.0 },
         'x',
-        200,
+        300,
     };
 
     if (err == DIFF_OK) err = GnuplotDump(&plot);

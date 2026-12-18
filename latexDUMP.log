@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.12.17)  19 DEC 2026 00:32
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.12.17)  19 DEC 2026 00:48
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -562,6 +562,19 @@ File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
 )) [1
 
 {C:/Users/grish/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}]
+Underfull \hbox (badness 1127) in paragraph at lines 77--77
+ \OT1/cmr/m/n/12 + 3 \OMS/cmsy/m/n/12 ^^A [][] ^^A []\OT1/cmr/m/n/12 ((15 \OMS/
+cmsy/m/n/12 ^^A \OML/cmm/m/it/12 x \OMS/cmsy/m/n/12 ^^@ \OT1/cmr/m/n/12 7)) 
+ []
+
+
+Underfull \hbox (badness 4752) in paragraph at lines 77--77
+ \OMS/cmsy/m/n/12 ^^A \OT1/cmr/m/n/12 (\OMS/cmsy/m/n/12 ^^@\OT1/cmr/m/n/12 1) \
+OMS/cmsy/m/n/12 ^^A \OT1/cmr/m/n/12 (((0) \OMS/cmsy/m/n/12 ^^A \OML/cmm/m/it/12
+ x \OT1/cmr/m/n/12 + 15 \OMS/cmsy/m/n/12 ^^A \OT1/cmr/m/n/12 1) \OMS/cmsy/m/n/1
+2 ^^@ \OT1/cmr/m/n/12 (0)))|$ 
+ []
+
 [1] [2] (latexDUMP.aux)
  ***********
 LaTeX2e <2025-11-01>
@@ -575,7 +588,7 @@ Here is how much of TeX's memory you used:
  33473 multiletter control sequences out of 15000+600000
  638266 words of font info for 66 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 72i,5n,86p,253b,221s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 72i,5n,86p,265b,221s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <C:\Users\grish\AppData\Local\MiKTeX\fonts/pk/ljfour/lh/lh-t2a/dpi600\larm12
 00.pk> <C:\Users\grish\AppData\Local\MiKTeX\fonts/pk/ljfour/lh/lh-t2a/dpi600\la
 bx1440.pk> <C:\Users\grish\AppData\Local\MiKTeX\fonts/pk/ljfour/lh/lh-t2a/dpi60
@@ -585,10 +598,11 @@ pi600\labx2488.pk> <C:\Users\grish\AppData\Local\MiKTeX\fonts/pk/ljfour/lh/lh-t
 /public/amsfonts/cm/cmmi12.pfb><C:/Users/grish/AppData/Local/Programs/MiKTeX/fo
 nts/type1/public/amsfonts/cm/cmr12.pfb><C:/Users/grish/AppData/Local/Programs/M
 iKTeX/fonts/type1/public/amsfonts/cm/cmr8.pfb><C:/Users/grish/AppData/Local/Pro
-grams/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb>
-Output written on latexDUMP.pdf (3 pages, 85950 bytes).
+grams/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/grish/AppData/
+Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb>
+Output written on latexDUMP.pdf (3 pages, 94883 bytes).
 PDF statistics:
- 165 PDF objects out of 1000 (max. 8388607)
+ 170 PDF objects out of 1000 (max. 8388607)
  0 named destinations out of 1000 (max. 500000)
  1 words of extra memory for PDF output out of 10000 (max. 10000000)
 

@@ -594,7 +594,7 @@ static err_t DiffPowGeneral (const node_t* node, char diff_var, node_t** out LAT
     node_t* ln_u   = nullptr; _LN(foot, &ln_u);
     node_t* v_ln_u = nullptr; _MULL(hight, ln_u, &v_ln_u);
 
-    node_t* diff_prod = nullptr; _DIF(v_ln_u, &d_prod);
+    node_t* diff_prod = nullptr; _DIF(v_ln_u, &diff_prod);
     DestroyNode(v_ln_u);
 
     return _MULL(base, diff_prod, out);
