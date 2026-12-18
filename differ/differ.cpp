@@ -342,8 +342,8 @@ err_t DiffSub (const node_t* node, char diff_var, node_t** out LATEX_PARAM)
     *out = nullptr;
 
     err_t err = _DL(&diff_left);
-    if (err == DIFF_OK) err = _DR(&diff_left);
-    if (err == DIFF_OK) err = _SUB(&diff_right, dr, out);
+    if (err == DIFF_OK) err = _DR(&diff_right);
+    if (err == DIFF_OK) err = _SUB(diff_left, diff_right, out);
 
     if (err != DIFF_OK)
     {
@@ -589,8 +589,10 @@ err_t DiffPow (const node_t* node, char diff_var, node_t** out LATEX_PARAM)
 {
     *out = nullptr;
 
-    if (node->right == nullptr || node->right->type != NUM)
+    if (node->right == nullptr)
         return DIFF_ERR_BAD_OP;
+
+    //TODO рассмотреть случаи
 
     double pow = node->right->value.num;
     if (IsEqual(pow, 0.0)) return _NUM(0.0, out);
@@ -612,6 +614,32 @@ err_t DiffPow (const node_t* node, char diff_var, node_t** out LATEX_PARAM)
     return err;
 }
 
+err_t DiffLn (const node_t* node, char diff_var, node_t** out LATEX_PARAM)
+{
+    *out = nullptr;
+
+    node_t* div_base  = nullptr;
+    node_t* const_one = nullptr;
+    node_t* all_diff  = nullptr;
+    node_t* current   = node->left;
+    _NUM(1.0, &const_one);
+
+    err_t err = _DIV(const_one, current, &div_base);
+    if (err == DIFF_OK) err = _DL(&current);
+    if (err == DIFF_OK) err = _MULL(div_base, current, &all_diff);
+
+    if (err != DIFF_OK)
+    {
+        DestroyNode(div_base);
+        DestroyNode(current);
+        DestroyNode(div_base);
+        return err;
+    }
+    *out = all_diff;
+
+    return err;
+}
+
 err_t DiffOp (const node_t* node, char diff_var, node_t** out LATEX_PARAM)
 {
     switch (node->value.op)
@@ -623,6 +651,7 @@ err_t DiffOp (const node_t* node, char diff_var, node_t** out LATEX_PARAM)
         case SIN:  return DiffSin(node, diff_var, out LATEX_ARG(tex));
         case COS:  return DiffCos(node, diff_var, out LATEX_ARG(tex));
         case POW:  return DiffPow(node, diff_var, out LATEX_ARG(tex));
+        case LN:   return DiffLn (node, diff_var, out LATEX_ARG(tex));
         default:   return DIFF_ERR_BAD_OP;
     }
 }
@@ -788,6 +817,7 @@ err_t SimplifyConst (node_t** node, bool* status)
 
         case SIN:
         case COS:
+        case POW: 
         default:
             return DIFF_OK;
     }
@@ -815,33 +845,33 @@ err_t SimplifyBase (node_t** node, bool* status)
     switch (cur->value.op)
     {
         case ADD:
-            if (IsNum(cur->left,  0.0)) return ReplaceChild(node, cur->left,  cur->right, status);
-            if (IsNum(cur->right, 0.0)) return ReplaceChild(node, cur->right, cur->left,  status);
+            if (_IS_NUL(cur->left))  return _RCL(node, cur, status);
+            if (_IS_NUL(cur->right)) return _RCR(node, cur, status);
             break;
 
         case SUB:
-            if (IsNum(cur->right, 0.0)) return ReplaceChild(node, cur->right, cur->left, status);
+            if (_IS_NUL(cur->right)) return _RCR(node, cur, status);
             break;
 
         case MULL:
-            if (IsNum(cur->left,  0.0) || IsNum(cur->right, 0.0)) return ReplaceNum(node, 0.0, status);
-            if (IsNum(cur->left,  1.0)) return ReplaceChild(node, cur->left,  cur->right, status);
-            if (IsNum(cur->right, 1.0)) return ReplaceChild(node, cur->right, cur->left,  status);
+            if (_IS_NUL(cur->left) || _IS_NUL(cur->right)) return _RN(0.0);
+            if (_IS_ONE(cur->left))  return _RCL(node, cur, status);
+            if (_IS_ONE(cur->right)) return _RCR(node, cur, status);
             break;
 
         case DIV:
-            if (IsNum(cur->left,  0.0)) return ReplaceNum(node, 0.0, status);
-            if (IsNum(cur->right, 1.0)) return ReplaceChild(node, cur->right, cur->left, status);
+            if (_IS_NUL(cur->left))  return _RN(0.0);
+            if (_IS_ONE(cur->right)) return _RCR(node, cur, status);
             break;
 
         case SIN: break;
         case COS: break;
 
         case POW:
-            if (IsNum(cur->right, 0.0)) return ReplaceNum(node, 1.0, status);
-            if (IsNum(cur->right, 1.0)) return ReplaceChild(node, cur->right, cur->left, status);
-            if (IsNum(cur->left,  1.0)) return ReplaceNum(node, 1.0, status);
-            if (IsNum(cur->left,  0.0)) return ReplaceNum(node, 0.0, status);
+            if (_IS_NUL(cur->right)) return _RN(1.0);
+            if (_IS_ONE(cur->right)) return _RCR(node, cur, status);
+            if (_IS_ONE(cur->left))  return _RN(1.0);
+            if (_IS_NUL(cur->left))  return _RN(0.0);
             break;
         default:
             break;
@@ -865,6 +895,7 @@ err_t SimplifyUnaryConst (node_t** node, bool* status)
 
     if      (cur->value.op == SIN) result = sin(arg);
     else if (cur->value.op == COS) result = cos(arg);
+    else if (cur->value.op == LN)  result = log(arg);
     else                           return DIFF_OK;
 
     return ReplaceNum(node, result, status);
@@ -961,6 +992,7 @@ err_t SolverOp (node_t* node, var_array_t* array, double* out)
         case SIN:  *out = sin(right);       return DIFF_OK;
         case COS:  *out = cos(right);       return DIFF_OK;
         case POW:  *out = pow(left, right); return DIFF_OK;
+        case LN:   *out = log(right);       return DIFF_OK;
 
         default:
             return DIFF_ERR_BAD_OP;
@@ -969,5 +1001,12 @@ err_t SolverOp (node_t* node, var_array_t* array, double* out)
 
 bool IsUnaryOp (cmd_n op)
 {
-    return (op == SIN || op == COS);
+    return (op == SIN || op == COS || op == LN);
 }
+
+/* 
+err_t Taylor (node_t* node, char diff_var, const char* filename)
+{
+
+}
+*/

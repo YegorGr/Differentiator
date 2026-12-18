@@ -9,7 +9,8 @@ static const char* PHRASES[] = {
     "Для simple людей из DDX очевидно следующее:",
     "Забавно смотреть как качок не может решить эот пример: ",
     "Довольно очевидно для многих обладателей абонемента INFINITY DDX следующее выражение: ",
-    "Неуд по дискрану это нормально, главное уметь преобразовывать вот такие очевидные вещи:"
+    "Неуд по дискрану это нормально, главное уметь преобразовывать вот такие очевидные вещи:",
+    "Я мог бы выпить море, я мог бы стать другим:"
 };
 
 static const size_t PHRASES_COUNT = sizeof(PHRASES) / sizeof(PHRASES[0]);
@@ -52,8 +53,76 @@ err_t LatexEnd (FILE* tex, const char* filename)
     fclose(tex);
 
     char cmd[MAX_BUFFER] = {};
-    snprintf(cmd, sizeof(cmd), "pdflatex -interaction=nonstopmode \"%s\" > NUL 2>&1", filename);
+    snprintf(cmd, sizeof(cmd), "pdflatex -interaction=nonstopmode \"%s\"", filename);
     return (system(cmd) == 0) ? DIFF_OK : DIFF_ERR_SYSTEM;
+}
+
+static void PrintAdd (const node_t* node, FILE* out)
+{
+    fprintf(out, "(");   PrintLatexNode(node->left, out);
+    fprintf(out, " + "); PrintLatexNode(node->right, out); fprintf(out, ")");
+}
+
+static void PrintSub (const node_t* node, FILE* out)
+{
+    fprintf(out, "("); PrintLatexNode(node->left, out);
+    fprintf(out, " - "); PrintLatexNode(node->right, out); fprintf(out, ")");
+}
+
+static void PrintMul (const node_t* node, FILE* out)
+{
+    PrintLatexNode(node->left, out);
+    fprintf(out, " \\cdot ");
+    PrintLatexNode(node->right, out);
+}
+
+static void PrintDiv (const node_t* node, FILE* out)
+{
+    fprintf(out, "\\frac{"); PrintLatexNode(node->left, out);
+    fprintf(out, "}{");      PrintLatexNode(node->right, out); fprintf(out, "}");
+}
+
+static void PrintSin (const node_t* node, FILE* out)
+{
+    fprintf(out, "\\sin("); PrintLatexNode(node->right, out); fprintf(out, ")");
+}
+
+static void PrintCos (const node_t* node, FILE* out)
+{
+    fprintf(out, "\\cos("); PrintLatexNode(node->right, out); fprintf(out, ")");
+}
+
+static void PrintPow (const node_t* node, FILE* out)
+{
+    fprintf(out, "{");
+    if (node->left->type == OP) fprintf(out, "(");
+    PrintLatexNode(node->left, out);
+    if (node->left->type == OP) fprintf(out, ")");
+    fprintf(out, "}^{");
+    PrintLatexNode(node->right, out);
+    fprintf(out, "}");
+}
+
+static void PrintLn (const node_t* node, FILE* out)
+{
+    fprintf(out, "\\ln{"); PrintLatexNode(node->right, out); fprintf(out, "}");
+}
+
+static void PrintOperLatex(const node_t* node, FILE* out)
+{
+    switch (node->value.op)
+    {
+        case ADD:  PrintAdd(node, out); break;
+        case SUB:  PrintSub(node, out); break;
+        case MULL: PrintMul(node, out); break;
+        case DIV:  PrintDiv(node, out); break; 
+        case SIN:  PrintSin(node, out); break;
+        case COS:  PrintCos(node, out); break;   
+        case POW:  PrintPow(node, out); break;
+        case LN:   PrintLn(node, out);  break; 
+
+        default: break;
+    }
 }
 
 static void PrintLatexNode (const node_t* node, FILE* out)
@@ -71,49 +140,7 @@ static void PrintLatexNode (const node_t* node, FILE* out)
 
     if (node->type == VAR) { fprintf(out, "%c", node->value.var); return; }
 
-    switch (node->value.op)
-    {
-        case ADD:
-            fprintf(out, "("); PrintLatexNode(node->left, out);
-            fprintf(out, " + "); PrintLatexNode(node->right, out); fprintf(out, ")");
-            break;
-
-        case SUB:
-            fprintf(out, "("); PrintLatexNode(node->left, out);
-            fprintf(out, " - "); PrintLatexNode(node->right, out); fprintf(out, ")");
-            break;
-
-        case MULL:
-            PrintLatexNode(node->left, out);
-            fprintf(out, " \\cdot ");
-            PrintLatexNode(node->right, out);
-
-            break;
-        case DIV:
-            fprintf(out, "\\frac{"); PrintLatexNode(node->left, out);
-            fprintf(out, "}{");      PrintLatexNode(node->right, out); fprintf(out, "}");
-            break;
-
-        case SIN:
-            fprintf(out, "\\sin("); PrintLatexNode(node->right, out); fprintf(out, ")");
-            break;
-
-        case COS:
-            fprintf(out, "\\cos("); PrintLatexNode(node->right, out); fprintf(out, ")");
-            break;
-        
-        case POW:
-            fprintf(out, "{");
-            if (node->left->type == OP) fprintf(out, "(");
-            PrintLatexNode(node->left, out);
-            if (node->left->type == OP) fprintf(out, ")");
-            fprintf(out, "}^{");
-            PrintLatexNode(node->right, out);
-            fprintf(out, "}");
-            break;
-
-        default: break;
-    }
+    PrintOperLatex(node, out);
 }
 
 void LatexTitlePage (FILE* tex)
@@ -128,17 +155,14 @@ void LatexTitlePage (FILE* tex)
             "    \\rule{\\linewidth}{0.5mm} \\\\[0.5cm]\n"
             "    {\\Huge \\bfseries Дифференцирование \\par}\n"
             "    \\vspace{0.4cm}\n"
-            "    {\\LARGE Программа тренировок $\\dfrac{d}{dx}$ (DDX) \\par}\n"
+            "    {\\LARGE Программа вычислений $\\dfrac{d}{dx}$ (DDX) \\par}\n"
             "    \\vspace{0.3cm}\n"
-            "    \\rule{\\linewidth}{0.5mm} \\\\[1.0cm]\n"
-            "    {\\large \\textit{Тариф INFINITY офп мальчики} \\par}\n"
-            "    \\vspace{1.0cm}\n");
+            "    \\rule{\\linewidth}{0.5mm} \\\\[1.0cm]\n");
 
     fprintf(tex,
             "    \\begin{flushright}\n"
             "        \\large\n"
             "        \\textbf{Выполнил:} Гришин Егор \\\\\n"
-            "        \\textbf{Статус:} девушки нет\n"
             "    \\end{flushright}\n"
             "\\end{titlepage}\n\n");
 }

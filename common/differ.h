@@ -27,8 +27,20 @@
 
 #define _SIN(arg, out)      NewOp(SIN, nullptr, (arg), (out))
 #define _COS(arg, out)      NewOp(COS, nullptr, (arg), (out))
+#define _LN(arg, out)       NewOp(LN,  nullptr, (arg), (out))
  
 #define _POW(a, b, out)     NewOp(POW, (a), (b), (out))
+
+#define _RCL(node, cur, status) ReplaceChild((node), (cur->left), (cur->right), (status))
+#define _RCR(node, cur, status) ReplaceChild((node), (cur->right), (cur->left), (status))
+#define _IS_NUL(cur)            IsNum((cur), 0.0)
+#define _IS_ONE(cur)            IsNum((cur), 1.0)
+#define _RN(value)              ReplaceNum((node), (value), (status))
+
+//TODO - DSL to si,plify
+//TODO - taylor
+//TODO / grafics on one page (произвдная, тейлор, сама функция)
+//TODO - one more time (частные случаи)
 
 const int MAX_VARS   = 8;
 const int MAX_BUFFER = 256;
@@ -62,6 +74,7 @@ enum cmd_n
     POW,
     SIN,
     COS,
+    LN,
 };
 
 union val_t
@@ -126,6 +139,7 @@ err_t DiffMul (const node_t* node, char diff_var, node_t** out LATEX_PARAM);
 err_t DiffDiv (const node_t* node, char diff_var, node_t** out LATEX_PARAM);
 err_t DiffOp  (const node_t* node, char diff_var, node_t** out LATEX_PARAM);
 err_t DiffPow (const node_t* node, char diff_var, node_t** out LATEX_PARAM);
+err_t DiffLn  (const node_t* node, char diff_var, node_t** out LATEX_PARAM);
 
 err_t DiffSin (const node_t* node, char diff_var, node_t** out LATEX_PARAM);
 err_t DiffCos (const node_t* node, char diff_var, node_t** out LATEX_PARAM);

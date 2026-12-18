@@ -113,7 +113,7 @@ err_token_t Tokenize (const char* str, token_t** out)
         return err;
 }
 
-void SkipSpaces (const char** p)
+static void SkipSpaces (const char** p)
 {
     assert(p);
     assert(*p);

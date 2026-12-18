@@ -213,6 +213,7 @@ err_t GetF(const char** str, node_t** out)
 
         if      (strcasecmp(name, "sin") == 0) err = _SIN(arg, out);
         else if (strcasecmp(name, "cos") == 0) err = _COS(arg, out);
+        else if (strcasecmp(name, "ln")  == 0) err = _LN(arg, out);
         else                                   return SyntaxError(str, out);
  
         if (err != DIFF_OK) 
