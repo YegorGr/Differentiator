@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.12.17)  18 DEC 2026 11:31
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.12.17)  18 DEC 2026 11:37
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -505,7 +505,16 @@ LaTeX Info: Redefining \addtolength on input line 87.
 \cur@col=\count315
 \conditionsep=\skip64
 )
-No file latexDUMP.aux.
+(latexDUMP.aux
+LaTeX Font Info:    Trying to load font information for T2A+cmr on input line 5
+.
+
+(C:\Users\grish\AppData\Local\Programs\MiKTeX\tex/latex/cyrillic\t2acmr.fd
+File: t2acmr.fd 2001/08/11 v1.0a Computer Modern Cyrillic font definitions
+)
+Package babel Info: 'russian' activates 'russian' shorthands.
+(babel)             Reported on input line 5.
+)
 \openout1 = `latexDUMP.aux'.
 
 LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 6.
@@ -523,14 +532,7 @@ LaTeX Font Info:    ... okay on input line 6.
 LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 6.
 LaTeX Font Info:    ... okay on input line 6.
 LaTeX Font Info:    Checking defaults for T2A/cmr/m/n on input line 6.
-LaTeX Font Info:    Trying to load font information for T2A+cmr on input line 6
-.
-(C:\Users\grish\AppData\Local\Programs\MiKTeX\tex/latex/cyrillic\t2acmr.fd
-File: t2acmr.fd 2001/08/11 v1.0a Computer Modern Cyrillic font definitions
-)
 LaTeX Font Info:    ... okay on input line 6.
-Package babel Info: 'russian' activates 'russian' shorthands.
-(babel)             Reported on input line 6.
 LaTeX Info: Redefining \th on input line 6.
 
 (C:\Users\grish\AppData\Local\Programs\MiKTeX\tex/context/base/mkii\supp-pdf.mk
@@ -567,10 +569,10 @@ L3 programming layer <2025-12-24>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 4629 strings out of 467871
- 70090 string characters out of 5418375
- 492005 words of memory out of 5000000
- 33473 multiletter control sequences out of 15000+600000
+ 4632 strings out of 467871
+ 70180 string characters out of 5418375
+ 490996 words of memory out of 5000000
+ 33474 multiletter control sequences out of 15000+600000
  639140 words of font info for 67 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  72i,5n,86p,249b,221s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -585,9 +587,9 @@ ype1/public/amsfonts/cm/cmmi12.pfb><C:/Users/grish/AppData/Local/Programs/MiKTe
 X/fonts/type1/public/amsfonts/cm/cmr12.pfb><C:/Users/grish/AppData/Local/Progra
 ms/MiKTeX/fonts/type1/public/amsfonts/cm/cmr8.pfb><C:/Users/grish/AppData/Local
 /Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb>
-Output written on latexDUMP.pdf (3 pages, 96835 bytes).
+Output written on latexDUMP.pdf (3 pages, 96178 bytes).
 PDF statistics:
- 194 PDF objects out of 1000 (max. 8388607)
+ 193 PDF objects out of 1000 (max. 8388607)
  0 named destinations out of 1000 (max. 500000)
  1 words of extra memory for PDF output out of 10000 (max. 10000000)
 

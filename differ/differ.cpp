@@ -318,18 +318,18 @@ err_t Diff (const node_t* node, char diff_var, node_t** out LATEX_PARAM)
 
 err_t DiffAdd (const node_t* node, char diff_var, node_t** out LATEX_PARAM)
 {
-    node_t* dl = nullptr;
-    node_t* dr = nullptr;
+    node_t* diff_left = nullptr;
+    node_t* diff_right = nullptr;
     *out = nullptr;
 
-    err_t err = _DL(&dl);
-    if (err == DIFF_OK) err = _DR(&dr);
-    if (err == DIFF_OK) err = _ADD(dl, dr, out);
+    err_t err = _DL(&diff_left);
+    if (err == DIFF_OK) err = _DR(&diff_right);
+    if (err == DIFF_OK) err = _ADD(diff_left, diff_right, out);
 
     if (err != DIFF_OK)
     {
-        DestroyNode(dl);
-        DestroyNode(dr);
+        DestroyNode(diff_left);
+        DestroyNode(diff_right);
     }
 
     return err;
@@ -337,18 +337,18 @@ err_t DiffAdd (const node_t* node, char diff_var, node_t** out LATEX_PARAM)
 
 err_t DiffSub (const node_t* node, char diff_var, node_t** out LATEX_PARAM)
 {
-    node_t* dl = nullptr;
-    node_t* dr = nullptr;
+    node_t* diff_left = nullptr;
+    node_t* diff_right = nullptr;
     *out = nullptr;
 
-    err_t err = _DL(&dl);
-    if (err == DIFF_OK) err = _DR(&dr);
-    if (err == DIFF_OK) err = _SUB(dl, dr, out);
+    err_t err = _DL(&diff_left);
+    if (err == DIFF_OK) err = _DR(&diff_left);
+    if (err == DIFF_OK) err = _SUB(&diff_right, dr, out);
 
     if (err != DIFF_OK)
     {
-        DestroyNode(dl);
-        DestroyNode(dr);
+        DestroyNode(diff_left);
+        DestroyNode(diff_right);
     }
 
     return err;
