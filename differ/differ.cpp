@@ -614,28 +614,35 @@ err_t DiffPow (const node_t* node, char diff_var, node_t** out LATEX_PARAM)
     return err;
 }
 
+
 err_t DiffLn (const node_t* node, char diff_var, node_t** out LATEX_PARAM)
 {
     *out = nullptr;
 
-    node_t* div_base  = nullptr;
-    node_t* const_one = nullptr;
-    node_t* all_diff  = nullptr;
-    node_t* current   = node->left;
-    _NUM(1.0, &const_one);
+    if (node->right == nullptr)
+        return DIFF_ERR_NULL_PTR;
 
-    err_t err = _DIV(const_one, current, &div_base);
-    if (err == DIFF_OK) err = _DL(&current);
-    if (err == DIFF_OK) err = _MULL(div_base, current, &all_diff);
+    node_t* arg_copy = nullptr;
+    node_t* diff_arg    = nullptr;
+
+    err_t err = _CR(&arg_copy);
+    if (err == DIFF_OK) err = _DR(&diff_arg);
+
+    if (err == DIFF_OK)
+    {
+        err = _DIV(diff_arg, arg_copy, out);
+        if (err == DIFF_OK)
+        {
+            diff_arg    = nullptr;
+            arg_copy = nullptr;
+        }
+    }
 
     if (err != DIFF_OK)
     {
-        DestroyNode(div_base);
-        DestroyNode(current);
-        DestroyNode(div_base);
-        return err;
+        DestroyNode(arg_copy);
+        DestroyNode(diff_arg);
     }
-    *out = all_diff;
 
     return err;
 }
@@ -1007,9 +1014,70 @@ bool IsUnaryOp (cmd_n op)
     return (op == SIN || op == COS || op == LN);
 }
 
-/* 
-err_t Taylor (node_t* node, char diff_var, const char* filename)
+static node_t* BuildTerm (char diff_var, double point_x0, double coeff, int degree)
 {
+    node_t* var_node     = nullptr;
+    node_t* point_node   = nullptr;
+    node_t* shift_node   = nullptr;
+    node_t* degree_node  = nullptr;
+    node_t* pow_node     = nullptr;
+    node_t* coeff_node   = nullptr;
+    node_t* term_node    = nullptr;
 
+    _VAR(diff_var, &var_node);
+    _NUM(point_x0, &point_node);
+    _SUB(var_node, point_node, &shift_node);        
+
+    _NUM(degree, &degree_node);
+    _POW(shift_node, degree_node, &pow_node);         
+
+    _NUM(coeff, &coeff_node);
+    _MULL(coeff_node, pow_node, &term_node);       
+
+    return term_node;
 }
-*/
+
+err_t Taylor (const node_t* node, char diff_var, double point_x0, int order, node_t** out)
+{
+    assert(node);
+    assert(out);
+
+    var_array_t vars = {};
+    SetVar(&vars, diff_var, point_x0);
+
+    node_t* taylor_tree = nullptr;
+    _NUM(0.0, &taylor_tree);
+
+    double factorial = 1.0;
+
+    for (int degree = 0; degree <= order; degree++)
+    {
+        if (degree > 1)
+            factorial *= (double)degree;
+
+        node_t* deriv_tree = nullptr;
+        DiffN(node, diff_var, degree, &deriv_tree LATEX_ARG(nullptr));
+
+        double deriv_value = 0.0;
+        err_t err = SolveTree(deriv_tree, &vars, &deriv_value);
+        DestroyNode(deriv_tree);
+
+        if (err != DIFF_OK)
+        {
+            DestroyNode(taylor_tree);
+            return err;
+        }
+
+        if (!IsEqual(deriv_value, 0.0))
+        {
+            double  coeff     = deriv_value / factorial;
+            node_t* term_node = BuildTerm(diff_var, point_x0, coeff, degree);
+            _ADD(taylor_tree, term_node, &taylor_tree);
+        }
+    }
+
+    Simplify(&taylor_tree LATEX_ARG(nullptr));
+
+    *out = taylor_tree;
+    return DIFF_OK;
+}
