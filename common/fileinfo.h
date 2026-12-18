@@ -23,6 +23,10 @@ enum err_open_t
     OPEN_ERROR_FILE_READ,
 };
 
+// struct buffer {
+
+//}
+
 struct file_info 
 {
     char*       buffer;
@@ -31,10 +35,4 @@ struct file_info
 };
 
 const char* OpenErrToStr   (err_open_t err);
-
 err_open_t GetFileInfo     (int argc, const char** argv, file_info* file_struct);
-err_open_t PutInFileInfo   (file_info* file_struct);
-err_open_t GetFileSize     (file_info* file_struct);
-err_open_t CopyFileToBuff  (file_info* file_struct);
-
-void       DestroyFileInfo (file_info* file_struct);

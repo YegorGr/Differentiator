@@ -2,6 +2,7 @@
 #include "texfunc.h"
 
 static void PrintLatexNode (const node_t* node, FILE* out);
+static const double EPSILON_DOUBLE = 10e-7;
 
 static const char* PHRASES[] = {
     "Китайские дети решают такое в уме, но DDX качки долго думают над следующем преобразованием: ",
@@ -18,12 +19,12 @@ static const size_t PHRASES_COUNT = sizeof(PHRASES) / sizeof(PHRASES[0]);
 FILE* LatexBegin (const char* filename)
 {
     assert(filename);
-    srand((unsigned int)time(nullptr));
+    srand((unsigned int)time(nullptr)); //TODO rand to new func
 
     FILE* tex = fopen(filename, "w");
     if (tex == nullptr) return nullptr;
 
-    fprintf(tex, "\\documentclass[a4paper,12pt]{article}\n"
+    fprintf(tex, "\\documentclass[a4paper,12pt]{article}\n" //TODO const char*
                  "\\usepackage[utf8]{inputenc}\n"
                  "\\usepackage[russian]{babel}\n"
                  "\\usepackage{amsmath}\n"
@@ -36,7 +37,7 @@ void LatexAddStep (FILE* tex, const node_t* node, const char* custom_text)
 {
     if (tex == nullptr || node == nullptr) return;
 
-    const char* text = custom_text ? custom_text : PHRASES[rand() % PHRASES_COUNT];
+    const char* text = custom_text ? custom_text : PHRASES[rand() % PHRASES_COUNT]; //TODO new func
 
     fprintf(tex, "%s\n"
                  "\\begin{dmath}\n    ", text);
@@ -52,9 +53,9 @@ err_t LatexEnd (FILE* tex, const char* filename)
     fprintf(tex, "\\end{document}\n");
     fclose(tex);
 
-    char cmd[MAX_BUFFER] = {};
-    snprintf(cmd, sizeof(cmd), "pdflatex -interaction=nonstopmode \"%s\"", filename);
-    return (system(cmd) == 0) ? DIFF_OK : DIFF_ERR_SYSTEM;
+    static char cmd[MAX_BUFFER] = {};
+    snprintf(cmd, sizeof(cmd), "pdflatex -interaction=nonstopmode > NUL 2>&1\"%s\"", filename);
+    return (system(cmd) == 0) ? DIFF_OK : DIFF_ERR_SYSTEM; //REVIEW - new func + satic
 }
 
 static void PrintAdd (const node_t* node, FILE* out)
@@ -131,7 +132,7 @@ static void PrintLatexNode (const node_t* node, FILE* out)
 
     if (node->type == NUM)
     {
-        if (node->value.num < 0.0)
+        if (node->value.num < EPSILON_DOUBLE)
             fprintf(out, "(%g)", node->value.num);
         else
             fprintf(out, "%g", node->value.num);

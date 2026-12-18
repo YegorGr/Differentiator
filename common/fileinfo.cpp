@@ -1,5 +1,11 @@
 #include "fileinfo.h"
 
+static err_open_t CopyFileToBuff  (file_info* file_struct);
+static err_open_t PutInFileInfo   (file_info* file_struct);
+static void       DestroyFileInfo (file_info* file_struct);
+static err_open_t GetFileSize     (file_info* file_struct);
+static err_open_t CopyFileToBuff  (file_info* file_struct);
+
 const char* OpenErrToStr (err_open_t err)
 {
     switch (err)
@@ -13,14 +19,14 @@ const char* OpenErrToStr (err_open_t err)
         case OPEN_ERROR_FILE_GET_SIZE:        return "cannot get file size (or file is empty)";
         case OPEN_ERROR_FILE_COPY_TO_BUFFER:  return "no memory for file buffer";
         case OPEN_ERROR_FILE_READ:            return "cannot read file";
-        default:                              return "unknown error";
+        default:                              assert(0);
     }
 }
 
 err_open_t GetFileInfo (int argc, const char** argv, file_info* file_struct)
 {
-    assert(file_struct);
-    assert(argv);
+    assert(file_struct); //TODO new function
+    assert(argv);     //NOTE - getopt read (parser)
 
     if (argc < 2)
         return OPEN_ERROR_ARGC_COUNT;
@@ -29,7 +35,7 @@ err_open_t GetFileInfo (int argc, const char** argv, file_info* file_struct)
     if (file_struct->file == nullptr)
         return OPEN_ERROR_FILE_OPEN;
 
-    err_open_t err = PutInFileInfo(file_struct);
+    err_open_t err = PutInFileInfo(file_struct); 
 
     int close_result  = fclose(file_struct->file);
     file_struct->file = nullptr;
@@ -49,7 +55,7 @@ err_open_t GetFileInfo (int argc, const char** argv, file_info* file_struct)
     return OPEN_OK;
 }
 
-err_open_t PutInFileInfo (file_info* file_struct)
+static err_open_t PutInFileInfo (file_info* file_struct)
 {
     assert(file_struct);
 
@@ -61,9 +67,9 @@ err_open_t PutInFileInfo (file_info* file_struct)
     return err;
 }
 
-void DestroyFileInfo (file_info* file_struct)
+static void DestroyFileInfo (file_info* file_struct)
 {
-    assert(file_struct);
+    assert(file_struct); //NOTE if Destroy dont assert do if
 
     free(file_struct->buffer);
 
@@ -75,7 +81,7 @@ void DestroyFileInfo (file_info* file_struct)
     file_struct->size_array = 0;
 }
 
-err_open_t GetFileSize (file_info* file_struct)
+static err_open_t GetFileSize (file_info* file_struct)
 {
     assert(file_struct);
     assert(file_struct->file);
@@ -87,7 +93,7 @@ err_open_t GetFileSize (file_info* file_struct)
 
     if (fstat(descriptor, &mystat) == -1) return OPEN_ERROR_FILE_GET_SIZE;
 
-    size_t size_array = mystat.st_size + 1;
+    size_t size_array = mystat.st_size + 1; //TODO new func 
 
     if (size_array <= 1) return OPEN_ERROR_FILE_GET_SIZE;
 
@@ -96,7 +102,7 @@ err_open_t GetFileSize (file_info* file_struct)
     return OPEN_OK;
 }
 
-err_open_t CopyFileToBuff (file_info* file_struct)
+static err_open_t CopyFileToBuff (file_info* file_struct)
 {
     assert(file_struct);
     assert(file_struct->file);

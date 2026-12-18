@@ -169,4 +169,4 @@ err_t SolveTree     (node_t* node, var_array_t* array, double* out);
 
 bool  IsUnaryOp     (cmd_n op);
 
-err_t Taylor (const node_t* node, char diff_var, double x0, int order, node_t** out);
+err_t MakeTaylor (const node_t* node, char diff_var, double x0, int order, node_t** out);

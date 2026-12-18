@@ -85,7 +85,6 @@ err_t DumpToFile (const node_t* node, const char* filename)
 err_t DumpInfix (const node_t* node, FILE* out)
 {
     assert(out);
-    assert(out != stdin);
 
     if (node == nullptr)
         return DIFF_OK;
@@ -137,7 +136,7 @@ err_t PrintOp (const node_t* node, FILE* out)
     if (err != DIFF_OK)
         return err;
 
-    fprintf(out, ")");
+    fprintf(out, ")"); // DSL macro
 
     return DIFF_OK;
 }
@@ -153,6 +152,7 @@ const char* OpToStr (cmd_n oper)
         case POW:  return "^";
         case SIN:  return "sin";
         case COS:  return "cos";
+        case LN:   return "ln";
         default:   return nullptr;
     }
 }
@@ -278,7 +278,7 @@ err_t GraphDump (const node_t* root, const char* name_dot, const char* name_png)
     fprintf(dot, "}\n");
     fclose(dot);
 
-    char cmd[MAX_BUFFER] = {};
+    char cmd[MAX_BUFFER] = {}; //TODO no stack
     snprintf(cmd, sizeof(cmd), "dot -Tpng %s -o %s", name_dot, name_png);
 
     if (system(cmd) != 0)
@@ -292,7 +292,7 @@ err_t GraphDump (const node_t* root, const char* name_dot, const char* name_png)
 #define _CL(out) CopyNode(node->left,  (out))
 #define _CR(out) CopyNode(node->right, (out))
 
-err_t Diff (const node_t* node, char diff_var, node_t** out LATEX_PARAM)
+err_t Diff (const node_t* node, char diff_var, node_t** out LATEX_PARAM) // TODO named
 {
     assert(out);
     *out = nullptr;
@@ -343,7 +343,7 @@ err_t DiffSub (const node_t* node, char diff_var, node_t** out LATEX_PARAM)
 
     err_t err = _DL(&diff_left);
     if (err == DIFF_OK) err = _DR(&diff_right);
-    if (err == DIFF_OK) err = _SUB(diff_left, diff_right, out);
+    if (err == DIFF_OK) err = _SUB(diff_left, diff_right, out); //TODO new macro macro to macro
 
     if (err != DIFF_OK)
     {
@@ -681,7 +681,7 @@ err_t DiffN (const node_t* node, char diff_var, int order, node_t** out LATEX_PA
     err_t err = CopyNode(node, &cur);
     if (err != DIFF_OK) return err;
 
-    for (int i = 0; i < order; i++)
+    for (size_t i = 0; i < order; i++)
     {
         node_t* next = nullptr;
 
@@ -915,7 +915,7 @@ err_t SetVar (var_array_t* array, char name, double value)
 {
     assert(array);
 
-    for (int i = 0; i < MAX_VARS; i++)
+    for (size_t i = 0; i < MAX_VARS; i++)
     {
         if (array->items[i].name == name)
         {
@@ -934,12 +934,12 @@ err_t SetVar (var_array_t* array, char name, double value)
     return DIFF_OK;
 }
 
-err_t GetVar (var_array_t* array, char name, double* out)
+err_t GetVar (var_array_t* array, char name, double* out) //TODO to struct the same param
 {
     assert(array);
     assert(out);
 
-    for (int i = 0; i < MAX_VARS; i++)
+    for (size_t i = 0; i < MAX_VARS; i++)
     {
         if (array->items[i].name == name)
         {
@@ -1037,7 +1037,7 @@ static node_t* BuildTerm (char diff_var, double point_x0, double coeff, int degr
     return term_node;
 }
 
-err_t Taylor (const node_t* node, char diff_var, double point_x0, int order, node_t** out)
+err_t MakeTaylor (const node_t* node, char diff_var, double point_x0, int order, node_t** out)
 {
     assert(node);
     assert(out);
@@ -1050,10 +1050,10 @@ err_t Taylor (const node_t* node, char diff_var, double point_x0, int order, nod
 
     double factorial = 1.0;
 
-    for (int degree = 0; degree <= order; degree++)
+    for (size_t degree = 0; degree <= order; degree++)
     {
         if (degree > 1)
-            factorial *= (double)degree;
+            factorial *= degree;
 
         node_t* deriv_tree = nullptr;
         DiffN(node, diff_var, degree, &deriv_tree LATEX_ARG(nullptr));

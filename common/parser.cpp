@@ -1,6 +1,6 @@
 #include "parser.h"
 
-err_t GetG(const char** str, node_t** out)
+err_t GetG(const char** str, node_t** out) //TODO buffer struct position the begin of string
 {
     assert(str);
     assert(*str);
@@ -110,7 +110,7 @@ err_t GetPow (const char** str, node_t** out)
 
         _POW(left, right, out);
         
-        if (err != DIFF_OK)
+        if (err != DIFF_OK) //NOTE macro DELETE assert 
         {
             DestroyNode(left);
             DestroyNode(right);
@@ -163,7 +163,7 @@ err_t GetN (const char** str, node_t** out)
     SkipSpaces(str);
 
     char* end  = nullptr;
-    double val = strtod(*str, &end);
+    double val = strtod(*str, &end); //NOTE check errors
 
     if (end == *str) return SyntaxError(str, out);
 
@@ -182,7 +182,7 @@ err_t GetF(const char** str, node_t** out)
 
     if (!isalpha(**str)) return SyntaxError(str, out);
 
-    char name[MAX_LEN_NAME] = {};
+    char name[MAX_LEN_NAME] = {}; //TODO struct
     size_t len = 0;
 
     while (isalpha(**str) && len < sizeof(name) - 1)
@@ -226,7 +226,7 @@ err_t GetF(const char** str, node_t** out)
     }
 
     if (len == 1)
-        return _VAR(name[0], out);
+        return _VAR(name[0], out); //TODO fix const char*
 
     return SyntaxError(str, out);
 }
@@ -236,7 +236,7 @@ err_t SyntaxError (const char** str, node_t** out)
     DestroyNode(*out);
     *out = nullptr;
 
-    fprintf(stderr, "Syntax error at \"%s\"\n", *str);
+    fprintf(stderr, "Syntax error at \"%s\"\n", *str); //TODO struct to errors (NO PRINTF!!) 
 
     return DIFF_ERR_SYNTAX;
 }

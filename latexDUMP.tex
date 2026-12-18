@@ -23,92 +23,77 @@
 
 Исходное выражение:
 \begin{dmath}
-    ((\ln{(x + 8)} - \sin((15 \cdot {x}^{3} + 9))) + {(\cos((15 \cdot x - 7)))}^{3})
+    (\sin((15 \cdot {x}^{3} + 9)) + {(\cos((15 \cdot x - 7)))}^{3})
 \end{dmath}
 
-Довольно очевидно для многих обладателей абонемента INFINITY DDX следующее выражение: 
+Я мог бы выпить море, я мог бы стать другим:
 \begin{dmath}
-    ((\ln{(x + 8)} - \sin((15 \cdot {x}^{3} + 9))) + {(\cos((15 \cdot x - 7)))}^{3})
-\end{dmath}
-
-Забавно смотреть как качок не может решить эот пример: 
-\begin{dmath}
-    (\ln{(x + 8)} - \sin((15 \cdot {x}^{3} + 9)))
-\end{dmath}
-
-Для simple людей из DDX очевидно следующее:
-\begin{dmath}
-    \ln{(x + 8)}
-\end{dmath}
-
-Параллельно делая несколько подхов на руки и ноги можно заметить следующее: 
-\begin{dmath}
-    (x + 8)
-\end{dmath}
-
-Забавно смотреть как качок не может решить эот пример: 
-\begin{dmath}
-    \sin((15 \cdot {x}^{3} + 9))
+    (\sin((15 \cdot {x}^{3} + 9)) + {(\cos((15 \cdot x - 7)))}^{3})
 \end{dmath}
 
 Неуд по дискрану это нормально, главное уметь преобразовывать вот такие очевидные вещи:
 \begin{dmath}
+    \sin((15 \cdot {x}^{3} + 9))
+\end{dmath}
+
+Забавно смотреть как качок не может решить эот пример: 
+\begin{dmath}
     (15 \cdot {x}^{3} + 9)
 \end{dmath}
 
-Китайские дети решают такое в уме, но DDX качки долго думают над следующем преобразованием: 
+Забавно смотреть как качок не может решить эот пример: 
 \begin{dmath}
     15 \cdot {x}^{3}
 \end{dmath}
 
-Параллельно делая несколько подхов на руки и ноги можно заметить следующее: 
+Я мог бы выпить море, я мог бы стать другим:
 \begin{dmath}
     {x}^{3}
 \end{dmath}
 
-Параллельно делая несколько подхов на руки и ноги можно заметить следующее: 
+Забавно смотреть как качок не может решить эот пример: 
 \begin{dmath}
     {(\cos((15 \cdot x - 7)))}^{3}
 \end{dmath}
 
-Для simple людей из DDX очевидно следующее:
+Я мог бы выпить море, я мог бы стать другим:
 \begin{dmath}
     \cos((15 \cdot x - 7))
 \end{dmath}
 
-Довольно очевидно для многих обладателей абонемента INFINITY DDX следующее выражение: 
+Забавно смотреть как качок не может решить эот пример: 
 \begin{dmath}
     (15 \cdot x - 7)
 \end{dmath}
 
-Китайские дети решают такое в уме, но DDX качки долго думают над следующем преобразованием: 
+Неуд по дискрану это нормально, главное уметь преобразовывать вот такие очевидные вещи:
 \begin{dmath}
     15 \cdot x
 \end{dmath}
 
 Сырая производная порядка 1:
 \begin{dmath}
-    ((\frac{(1 + 0)}{(x + 8)} - \cos((15 \cdot {x}^{3} + 9)) \cdot ((0 \cdot {x}^{3} + 15 \cdot 3 \cdot {x}^{2} \cdot 1) + 0)) + 3 \cdot {(\cos((15 \cdot x - 7)))}^{2} \cdot \sin((15 \cdot x - 7)) \cdot (-1) \cdot ((0 \cdot x + 15 \cdot 1) - 0))
+    (\cos((15 \cdot {x}^{3} + 9)) \cdot (((0) \cdot {x}^{3} + 15 \cdot 3 \cdot {x}^{2} \cdot 1) + (0)) + 3 \cdot {(\cos((15 \cdot x - 7)))}^{2} \cdot \sin((15 \cdot x - 7)) \cdot (-1) \cdot (((0) \cdot x + 15 \cdot 1) - (0)))
 \end{dmath}
 
 После свертки констант:
 \begin{dmath}
-    ((\frac{1}{(x + 8)} - \cos((15 \cdot {x}^{3} + 9)) \cdot ((0 \cdot {x}^{3} + 15 \cdot 3 \cdot {x}^{2} \cdot 1) + 0)) + 3 \cdot {(\cos((15 \cdot x - 7)))}^{2} \cdot \sin((15 \cdot x - 7)) \cdot (-1) \cdot ((0 \cdot x + 15) - 0))
+    (\cos((15 \cdot {x}^{3} + 9)) \cdot (((0) \cdot {x}^{3} + 15 \cdot 3 \cdot {x}^{2} \cdot 1) + (0)) + 3 \cdot {(\cos((15 \cdot x - 7)))}^{2} \cdot \sin((15 \cdot x - 7)) \cdot (-1) \cdot (((0) \cdot x + 15) - (0)))
 \end{dmath}
 
 После базовых упрощений:
 \begin{dmath}
-    ((\frac{1}{(x + 8)} - \cos((15 \cdot {x}^{3} + 9)) \cdot 15 \cdot 3 \cdot {x}^{2}) + 3 \cdot {(\cos((15 \cdot x - 7)))}^{2} \cdot \sin((15 \cdot x - 7)) \cdot (-1) \cdot 15)
+    (\cos((15 \cdot {x}^{3} + 9)) \cdot 15 \cdot 3 \cdot {x}^{2} + 3 \cdot {(\cos((15 \cdot x - 7)))}^{2} \cdot \sin((15 \cdot x - 7)) \cdot (-1) \cdot 15)
 \end{dmath}
 
 После упрощения (порядок 1):
 \begin{dmath}
-    ((\frac{1}{(x + 8)} - \cos((15 \cdot {x}^{3} + 9)) \cdot 15 \cdot 3 \cdot {x}^{2}) + 3 \cdot {(\cos((15 \cdot x - 7)))}^{2} \cdot \sin((15 \cdot x - 7)) \cdot (-1) \cdot 15)
+    (\cos((15 \cdot {x}^{3} + 9)) \cdot 15 \cdot 3 \cdot {x}^{2} + 3 \cdot {(\cos((15 \cdot x - 7)))}^{2} \cdot \sin((15 \cdot x - 7)) \cdot (-1) \cdot 15)
 \end{dmath}
 
 Итоговая упрощённая производная:
 \begin{dmath}
-    ((\frac{1}{(x + 8)} - \cos((15 \cdot {x}^{3} + 9)) \cdot 15 \cdot 3 \cdot {x}^{2}) + 3 \cdot {(\cos((15 \cdot x - 7)))}^{2} \cdot \sin((15 \cdot x - 7)) \cdot (-1) \cdot 15)
+    (\cos((15 \cdot {x}^{3} + 9)) \cdot 15 \cdot 3 \cdot {x}^{2} + 3 \cdot {(\cos((15 \cdot x - 7)))}^{2} \cdot \sin((15 \cdot x - 7)) \cdot (-1) \cdot 15)
 \end{dmath}
 
 \end{document}

@@ -1,0 +1,14 @@
+set encoding utf8
+set terminal pngcairo size 1200,800 enhanced font 'Arial,12'
+set output 'gnuplot.png'
+set title "f(x), f'(x), Taylor"
+set xlabel 'x'
+set ylabel 'y'
+set grid
+set zeroaxis linecolor rgb '#444444' lw 1.0
+set key top left box opaque
+set xrange [-10.000000:10.000000]
+set yrange [-1.993056:1.979208]
+plot 'gnuplot.dat' using 1:2 with lines linewidth 2.5 linecolor rgb '#1f77b4' title 'f(x)', \
+     ''   using 1:3 with lines linewidth 2.0 linecolor rgb '#d62728' title "f'(x)", \
+     ''   using 1:4 with lines linewidth 2.0 dashtype 2 linecolor rgb '#2ca02c' title 'Taylor', \nunset output
