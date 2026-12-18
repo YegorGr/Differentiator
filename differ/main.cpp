@@ -40,7 +40,7 @@ int main (int argc, const char* argv[])
     int order = 1; 
 
     if (err == DIFF_OK) err = MakeTaylor(tree, 'x', point_x0, 1, &taylor_tree);
-    if (err == DIFF_OK) err = MakeTaylor(tree, 'x', point_x0, 3, &taylor_real_tree);
+    if (err == DIFF_OK) err = MakeTaylor(tree, 'x', point_x0, 5, &taylor_real_tree);
 
     if (err == DIFF_OK) err = DiffN(tree, 'x', order, &diff_tree LATEX_ARG(tex));
 
@@ -48,7 +48,7 @@ int main (int argc, const char* argv[])
     if (err == DIFF_OK) err = SolveTree(diff_tree, &array, &result);
     if (err == DIFF_OK) printf("Result: %g\n", result);
 
-    if (err == DIFF_OK) err = GraphDump(diff_tree, "dump.dot", "dump.png");
+    if (err == DIFF_OK) err = GraphDump(taylor_real_tree, "dump.dot", "dump.png");
 
     gnuplot_t plot = 
     {
