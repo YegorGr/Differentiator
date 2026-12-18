@@ -94,8 +94,8 @@ static err_t WriteScript (const gnuplot_t* gnuplot)
             "set xrange [%.6f:%.6f]\n"
             "set yrange [%.6f:%.6f]\n"
             "plot '%s' using 1:2 with lines linewidth 2.5 linecolor rgb '#1f77b4' title 'f(x)', \\\n"
-            "     ''   using 1:3 with lines linewidth 2.0 linecolor rgb '#d62728' title \"f'(x)\", \\\n"
-            "     ''   using 1:4 with lines linewidth 2.0 dashtype 2 linecolor rgb '#2ca02c' title 'Taylor'\n"
+            "     ''   using 1:3 with lines linewidth 2.0 linecolor rgb '#d62728' title 'Taylor 1', \\\n"
+            "     ''   using 1:4 with lines linewidth 2.0 dashtype 2 linecolor rgb '#2ca02c' title 'Taylor 2'\n"
             "unset output\n",
             gnuplot->name.png_name,
             gnuplot->diff_var,

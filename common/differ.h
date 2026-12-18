@@ -37,6 +37,9 @@
 #define _IS_ONE(cur)            IsNum((cur), 1.0)
 #define _RN(value)              ReplaceNum((node), (value), (status))
 
+#define _CPY(n, out)        CopyNode((n), (out))
+#define _DIF(n, out)        Diff((n), diff_var, (out) LATEX_ARG(tex))
+
 //TODO - DSL to si,plify
 //TODO - taylor
 //TODO / grafics on one page (произвдная, тейлор, сама функция)

@@ -547,73 +547,73 @@ err_t DiffCos (const node_t* node, char diff_var, node_t** out LATEX_PARAM)
     return err;
 }
 
-static err_t BuildReducedPow (const node_t* base_node, double pow, node_t** out)
+static bool HasVar (const node_t* node, char diff_var)
 {
-    node_t* base = nullptr;
-    node_t* deg  = nullptr;
-    *out = nullptr;
+    if (node == nullptr)   return false;
+    if (node->type == VAR) return node->value.var == diff_var;
 
-    err_t err = CopyNode(base_node, &base);
-    if (err == DIFF_OK) err = _NUM(pow - 1.0, &deg);
-    if (err == DIFF_OK) err = _POW(base, deg, out);
-
-    if (err != DIFF_OK)
-    {
-        DestroyNode(base);
-        DestroyNode(deg);
-    }
-
-    return err;
+    return HasVar(node->left, diff_var) || HasVar(node->right, diff_var);
 }
 
-static err_t BuildPowFactor (const node_t* base_node, double pow, node_t** out)
+//NOTE u(x)^c
+static err_t DiffPowPower (const node_t* node, char diff_var, node_t** out LATEX_PARAM)
 {
-    node_t* coeff    = nullptr;
-    node_t* pow_node = nullptr;
-    *out = nullptr;
+    node_t* val_const_1  = nullptr; _CPY(node->right, &val_const_1);
+    node_t* val_const_2  = nullptr; _CPY(node->right, &val_const_2);
+    node_t* val_func     = nullptr; _CPY(node->left,  &val_func);
+    node_t* diff_func    = nullptr; _DIF(node->left,  &diff_func);
 
-    err_t err = _NUM(pow, &coeff);
-    if (err == DIFF_OK) err = BuildReducedPow(base_node, pow, &pow_node);
-    if (err == DIFF_OK) err = _MULL(coeff, pow_node, out);
+    node_t* one = nullptr; _NUM(1.0, &one);
+    node_t* sub = nullptr; _SUB(val_const_2, one, &sub);
+    node_t* pow = nullptr; _POW(val_func, sub, &pow);
+    node_t* mul = nullptr; _MULL(val_const_1, pow, &mul);
 
-    if (err != DIFF_OK)
-    {
-        DestroyNode(coeff);
-        DestroyNode(pow_node);
-    }
+    return _MULL(mul, diff_func, out);
+}
 
-    return err;
+// NOTE c^v(x) -> c^v * ln(c) * v'
+static err_t DiffPowExp (const node_t* node, char diff_var, node_t** out LATEX_PARAM)
+{
+    node_t* base      = nullptr; _CPY(node, &base);
+    node_t* val_const = nullptr; _CPY(node->left, &val_const);
+    node_t* diff_func = nullptr; _DIF(node->right, &diff_func);
+
+    node_t* ln_c = nullptr; _LN(val_const, &ln_c);
+    node_t* mul  = nullptr; _MULL(base, ln_c, &mul);
+
+    return _MULL(mul, diff_func, out);
+}
+
+// u(x)^v(x) -> u^v * (v * ln(u))'
+static err_t DiffPowGeneral (const node_t* node, char diff_var, node_t** out LATEX_PARAM)
+{
+    node_t* base   = nullptr; _CPY(node, &base);
+    node_t* foot   = nullptr; _CPY(node->left,  &foot);
+    node_t* hight  = nullptr; _CPY(node->right, &hight);
+
+    node_t* ln_u   = nullptr; _LN(foot, &ln_u);
+    node_t* v_ln_u = nullptr; _MULL(hight, ln_u, &v_ln_u);
+
+    node_t* diff_prod = nullptr; _DIF(v_ln_u, &d_prod);
+    DestroyNode(v_ln_u);
+
+    return _MULL(base, diff_prod, out);
 }
 
 err_t DiffPow (const node_t* node, char diff_var, node_t** out LATEX_PARAM)
 {
-    *out = nullptr;
+    assert(node);
+    assert(out);
 
-    if (node->right == nullptr)
-        return DIFF_ERR_BAD_OP;
+    bool left_var  = HasVar(node->left,  diff_var);
+    bool right_var = HasVar(node->right, diff_var);
 
-    //TODO рассмотреть случаи
+    if (!left_var && !right_var) return _NUM(0.0, out);
+    if ( left_var && !right_var) return DiffPowPower  (node, diff_var, out LATEX_ARG(tex));
+    if (!left_var &&  right_var) return DiffPowExp    (node, diff_var, out LATEX_ARG(tex));
 
-    double pow = node->right->value.num;
-    if (IsEqual(pow, 0.0)) return _NUM(0.0, out);
-    if (IsEqual(pow, 1.0)) return _DL(out);
-
-    node_t* factor = nullptr;
-    node_t* du     = nullptr;
-
-    err_t err = BuildPowFactor(node->left, pow, &factor);
-    if (err == DIFF_OK) err = _DL(&du);
-    if (err == DIFF_OK) err = _MULL(factor, du, out);
-
-    if (err != DIFF_OK)
-    {
-        DestroyNode(factor);
-        DestroyNode(du);
-    }
-
-    return err;
+    return DiffPowGeneral(node, diff_var, out LATEX_ARG(tex));
 }
-
 
 err_t DiffLn (const node_t* node, char diff_var, node_t** out LATEX_PARAM)
 {
