@@ -1,0 +1,102 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath}
+\usepackage{breqn}
+\begin{document}
+
+\begin{titlepage}
+    \centering
+    {\large МФТИ\par}
+    \vspace{0.3cm}
+    \rule{\linewidth}{0.5mm} \\[0.5cm]
+    {\Huge \bfseries Дифференцирование \par}
+    \vspace{0.4cm}
+    {\LARGE Программа тренировок $\dfrac{d}{dx}$ (DDX) \par}
+    \vspace{0.3cm}
+    \rule{\linewidth}{0.5mm} \\[1.0cm]
+    {\large \textit{Тариф INFINITY офп мальчики} \par}
+    \vspace{1.0cm}
+    \begin{flushright}
+        \large
+        \textbf{Выполнил:} Гришин Егор \\
+        \textbf{Статус:} девушки нет
+    \end{flushright}
+\end{titlepage}
+
+Исходное выражение:
+\begin{dmath}
+    (\sin((15 \cdot {x}^{3} + 9)) + {(\cos((15 \cdot x - 7)))}^{3})
+\end{dmath}
+
+Забавно смотреть как качок не может решить эот пример: 
+\begin{dmath}
+    (\sin((15 \cdot {x}^{3} + 9)) + {(\cos((15 \cdot x - 7)))}^{3})
+\end{dmath}
+
+Забавно смотреть как качок не может решить эот пример: 
+\begin{dmath}
+    \sin((15 \cdot {x}^{3} + 9))
+\end{dmath}
+
+Китайские дети решают такое в уме, но DDX качки долго думают над следующем преобразованием: 
+\begin{dmath}
+    (15 \cdot {x}^{3} + 9)
+\end{dmath}
+
+Забавно смотреть как качок не может решить эот пример: 
+\begin{dmath}
+    15 \cdot {x}^{3}
+\end{dmath}
+
+Китайские дети решают такое в уме, но DDX качки долго думают над следующем преобразованием: 
+\begin{dmath}
+    {x}^{3}
+\end{dmath}
+
+Забавно смотреть как качок не может решить эот пример: 
+\begin{dmath}
+    {(\cos((15 \cdot x - 7)))}^{3}
+\end{dmath}
+
+Неуд по дискрану это нормально, главное уметь преобразовывать вот такие очевидные вещи:
+\begin{dmath}
+    \cos((15 \cdot x - 7))
+\end{dmath}
+
+Китайские дети решают такое в уме, но DDX качки долго думают над следующем преобразованием: 
+\begin{dmath}
+    (15 \cdot x - 7)
+\end{dmath}
+
+Параллельно делая несколько подхов на руки и ноги можно заметить следующее: 
+\begin{dmath}
+    15 \cdot x
+\end{dmath}
+
+Сырая производная порядка 1:
+\begin{dmath}
+    (\cos((15 \cdot {x}^{3} + 9)) \cdot ((0 \cdot {x}^{3} + 15 \cdot 3 \cdot {x}^{2} \cdot 1) + 0) + 3 \cdot {(\cos((15 \cdot x - 7)))}^{2} \cdot \sin((15 \cdot x - 7)) \cdot (-1) \cdot ((0 \cdot x + 15 \cdot 1) - 0))
+\end{dmath}
+
+После свертки констант:
+\begin{dmath}
+    (\cos((15 \cdot {x}^{3} + 9)) \cdot ((0 \cdot {x}^{3} + 15 \cdot 3 \cdot {x}^{2} \cdot 1) + 0) + 3 \cdot {(\cos((15 \cdot x - 7)))}^{2} \cdot \sin((15 \cdot x - 7)) \cdot (-1) \cdot ((0 \cdot x + 15) - 0))
+\end{dmath}
+
+После базовых упрощений:
+\begin{dmath}
+    (\cos((15 \cdot {x}^{3} + 9)) \cdot 15 \cdot 3 \cdot {x}^{2} + 3 \cdot {(\cos((15 \cdot x - 7)))}^{2} \cdot \sin((15 \cdot x - 7)) \cdot (-1) \cdot 15)
+\end{dmath}
+
+После упрощения (порядок 1):
+\begin{dmath}
+    (\cos((15 \cdot {x}^{3} + 9)) \cdot 15 \cdot 3 \cdot {x}^{2} + 3 \cdot {(\cos((15 \cdot x - 7)))}^{2} \cdot \sin((15 \cdot x - 7)) \cdot (-1) \cdot 15)
+\end{dmath}
+
+Итоговая упрощённая производная:
+\begin{dmath}
+    (\cos((15 \cdot {x}^{3} + 9)) \cdot 15 \cdot 3 \cdot {x}^{2} + 3 \cdot {(\cos((15 \cdot x - 7)))}^{2} \cdot \sin((15 \cdot x - 7)) \cdot (-1) \cdot 15)
+\end{dmath}
+
+\end{document}

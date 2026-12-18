@@ -29,97 +29,197 @@
 
 Исходное выражение:
 \begin{equation}
-    (\sin(x) \cdot x + 5 \cdot 9 \cdot \cos(20))
-\end{equation}
-
-Неуд по дискрану это нормально, главное уметь преобразовывать вот такие очевидные вещи:
-\begin{equation}
-    (\sin(x) \cdot x + 5 \cdot 9 \cdot \cos(20))
+    (\sin((15 \cdot {x}^{3} + 9)) + {(\cos((15 \cdot x - 7)))}^{3})
 \end{equation}
 
 Китайские дети решают такое в уме, но DDX качки долго думают над следующем преобразованием: 
 \begin{equation}
-    \sin(x) \cdot x
+    (\sin((15 \cdot {x}^{3} + 9)) + {(\cos((15 \cdot x - 7)))}^{3})
 \end{equation}
 
-Параллельно делая несколько подхов на руки и ноги можно заметить следующее: 
+Китайские дети решают такое в уме, но DDX качки долго думают над следующем преобразованием: 
 \begin{equation}
-    \sin(x)
+    \sin((15 \cdot {x}^{3} + 9))
 \end{equation}
 
-Параллельно делая несколько подхов на руки и ноги можно заметить следующее: 
+Довольно очевидно для многих обладателей абонемента INFINITY DDX следующее выражение: 
 \begin{equation}
-    5 \cdot 9 \cdot \cos(20)
+    (15 \cdot {x}^{3} + 9)
 \end{equation}
 
 Для simple людей из DDX очевидно следующее:
 \begin{equation}
-    5 \cdot 9
-\end{equation}
-
-Довольно очевидно для многих обладателей абонемента INFINITY DDX следующее выражение: 
-\begin{equation}
-    \cos(20)
-\end{equation}
-
-Сырая производная порядка 1:
-\begin{equation}
-    ((\cos(x) \cdot 1 \cdot x + \sin(x) \cdot 1) + ((0 \cdot 9 + 5 \cdot 0) \cdot \cos(20) + 5 \cdot 9 \cdot \sin(20) \cdot -1 \cdot 0))
-\end{equation}
-
-После свертки констант:
-\begin{equation}
-    ((\cos(x) \cdot 1 \cdot x + \sin(x) \cdot 1) + 0)
-\end{equation}
-
-После базовых упрощений:
-\begin{equation}
-    (\cos(x) \cdot x + \sin(x))
-\end{equation}
-
-После упрощения (порядок 1):
-\begin{equation}
-    (\cos(x) \cdot x + \sin(x))
-\end{equation}
-
-Параллельно делая несколько подхов на руки и ноги можно заметить следующее: 
-\begin{equation}
-    (\cos(x) \cdot x + \sin(x))
-\end{equation}
-
-Довольно очевидно для многих обладателей абонемента INFINITY DDX следующее выражение: 
-\begin{equation}
-    \cos(x) \cdot x
+    15 \cdot {x}^{3}
 \end{equation}
 
 Забавно смотреть как качок не может решить эот пример: 
 \begin{equation}
-    \cos(x)
+    {x}^{3}
 \end{equation}
 
-Для simple людей из DDX очевидно следующее:
+Неуд по дискрану это нормально, главное уметь преобразовывать вот такие очевидные вещи:
 \begin{equation}
-    \sin(x)
+    {(\cos((15 \cdot x - 7)))}^{3}
 \end{equation}
 
-Сырая производная порядка 2:
+Забавно смотреть как качок не может решить эот пример: 
 \begin{equation}
-    ((\sin(x) \cdot -1 \cdot 1 \cdot x + \cos(x) \cdot 1) + \cos(x) \cdot 1)
+    \cos((15 \cdot x - 7))
+\end{equation}
+
+Параллельно делая несколько подхов на руки и ноги можно заметить следующее: 
+\begin{equation}
+    (15 \cdot x - 7)
+\end{equation}
+
+Параллельно делая несколько подхов на руки и ноги можно заметить следующее: 
+\begin{equation}
+    15 \cdot x
+\end{equation}
+
+Сырая производная порядка 1:
+\begin{equation}
+    (\cos((15 \cdot {x}^{3} + 9)) \cdot ((0 \cdot {x}^{3} + 15 \cdot 3 \cdot {x}^{2} \cdot 1) + 0) + 3 \cdot {(\cos((15 \cdot x - 7)))}^{2} \cdot \sin((15 \cdot x - 7)) \cdot -1 \cdot ((0 \cdot x + 15 \cdot 1) - 0))
+\end{equation}
+
+После свертки констант:
+\begin{equation}
+    (\cos((15 \cdot {x}^{3} + 9)) \cdot ((0 \cdot {x}^{3} + 15 \cdot 3 \cdot {x}^{2} \cdot 1) + 0) + 3 \cdot {(\cos((15 \cdot x - 7)))}^{2} \cdot \sin((15 \cdot x - 7)) \cdot -1 \cdot ((0 \cdot x + 15) - 0))
 \end{equation}
 
 После базовых упрощений:
 \begin{equation}
-    ((\sin(x) \cdot -1 \cdot x + \cos(x)) + \cos(x))
+    (\cos((15 \cdot {x}^{3} + 9)) \cdot 15 \cdot 3 \cdot {x}^{2} + 3 \cdot {(\cos((15 \cdot x - 7)))}^{2} \cdot \sin((15 \cdot x - 7)) \cdot -1 \cdot 15)
+\end{equation}
+
+После упрощения (порядок 1):
+\begin{equation}
+    (\cos((15 \cdot {x}^{3} + 9)) \cdot 15 \cdot 3 \cdot {x}^{2} + 3 \cdot {(\cos((15 \cdot x - 7)))}^{2} \cdot \sin((15 \cdot x - 7)) \cdot -1 \cdot 15)
+\end{equation}
+
+Забавно смотреть как качок не может решить эот пример: 
+\begin{equation}
+    (\cos((15 \cdot {x}^{3} + 9)) \cdot 15 \cdot 3 \cdot {x}^{2} + 3 \cdot {(\cos((15 \cdot x - 7)))}^{2} \cdot \sin((15 \cdot x - 7)) \cdot -1 \cdot 15)
+\end{equation}
+
+Неуд по дискрану это нормально, главное уметь преобразовывать вот такие очевидные вещи:
+\begin{equation}
+    \cos((15 \cdot {x}^{3} + 9)) \cdot 15 \cdot 3 \cdot {x}^{2}
+\end{equation}
+
+Неуд по дискрану это нормально, главное уметь преобразовывать вот такие очевидные вещи:
+\begin{equation}
+    \cos((15 \cdot {x}^{3} + 9))
+\end{equation}
+
+Довольно очевидно для многих обладателей абонемента INFINITY DDX следующее выражение: 
+\begin{equation}
+    (15 \cdot {x}^{3} + 9)
+\end{equation}
+
+Китайские дети решают такое в уме, но DDX качки долго думают над следующем преобразованием: 
+\begin{equation}
+    15 \cdot {x}^{3}
+\end{equation}
+
+Для simple людей из DDX очевидно следующее:
+\begin{equation}
+    {x}^{3}
+\end{equation}
+
+Неуд по дискрану это нормально, главное уметь преобразовывать вот такие очевидные вещи:
+\begin{equation}
+    15 \cdot 3 \cdot {x}^{2}
+\end{equation}
+
+Довольно очевидно для многих обладателей абонемента INFINITY DDX следующее выражение: 
+\begin{equation}
+    3 \cdot {x}^{2}
+\end{equation}
+
+Параллельно делая несколько подхов на руки и ноги можно заметить следующее: 
+\begin{equation}
+    {x}^{2}
+\end{equation}
+
+Неуд по дискрану это нормально, главное уметь преобразовывать вот такие очевидные вещи:
+\begin{equation}
+    3 \cdot {(\cos((15 \cdot x - 7)))}^{2} \cdot \sin((15 \cdot x - 7)) \cdot -1 \cdot 15
+\end{equation}
+
+Неуд по дискрану это нормально, главное уметь преобразовывать вот такие очевидные вещи:
+\begin{equation}
+    3 \cdot {(\cos((15 \cdot x - 7)))}^{2}
+\end{equation}
+
+Для simple людей из DDX очевидно следующее:
+\begin{equation}
+    {(\cos((15 \cdot x - 7)))}^{2}
+\end{equation}
+
+Параллельно делая несколько подхов на руки и ноги можно заметить следующее: 
+\begin{equation}
+    \cos((15 \cdot x - 7))
+\end{equation}
+
+Довольно очевидно для многих обладателей абонемента INFINITY DDX следующее выражение: 
+\begin{equation}
+    (15 \cdot x - 7)
+\end{equation}
+
+Китайские дети решают такое в уме, но DDX качки долго думают над следующем преобразованием: 
+\begin{equation}
+    15 \cdot x
+\end{equation}
+
+Китайские дети решают такое в уме, но DDX качки долго думают над следующем преобразованием: 
+\begin{equation}
+    \sin((15 \cdot x - 7)) \cdot -1 \cdot 15
+\end{equation}
+
+Для simple людей из DDX очевидно следующее:
+\begin{equation}
+    \sin((15 \cdot x - 7)) \cdot -1
+\end{equation}
+
+Неуд по дискрану это нормально, главное уметь преобразовывать вот такие очевидные вещи:
+\begin{equation}
+    \sin((15 \cdot x - 7))
+\end{equation}
+
+Забавно смотреть как качок не может решить эот пример: 
+\begin{equation}
+    (15 \cdot x - 7)
+\end{equation}
+
+Китайские дети решают такое в уме, но DDX качки долго думают над следующем преобразованием: 
+\begin{equation}
+    15 \cdot x
+\end{equation}
+
+Сырая производная порядка 2:
+\begin{equation}
+    ((\sin((15 \cdot {x}^{3} + 9)) \cdot -1 \cdot ((0 \cdot {x}^{3} + 15 \cdot 3 \cdot {x}^{2} \cdot 1) + 0) \cdot 15 \cdot 3 \cdot {x}^{2} + \cos((15 \cdot {x}^{3} + 9)) \cdot (0 \cdot 3 \cdot {x}^{2} + 15 \cdot (0 \cdot {x}^{2} + 3 \cdot 2 \cdot {x}^{1} \cdot 1))) + ((0 \cdot {(\cos((15 \cdot x - 7)))}^{2} + 3 \cdot 2 \cdot {(\cos((15 \cdot x - 7)))}^{1} \cdot \sin((15 \cdot x - 7)) \cdot -1 \cdot ((0 \cdot x + 15 \cdot 1) - 0)) \cdot \sin((15 \cdot x - 7)) \cdot -1 \cdot 15 + 3 \cdot {(\cos((15 \cdot x - 7)))}^{2} \cdot ((\cos((15 \cdot x - 7)) \cdot ((0 \cdot x + 15 \cdot 1) - 0) \cdot -1 + \sin((15 \cdot x - 7)) \cdot 0) \cdot 15 + \sin((15 \cdot x - 7)) \cdot -1 \cdot 0)))
+\end{equation}
+
+После свертки констант:
+\begin{equation}
+    ((\sin((15 \cdot {x}^{3} + 9)) \cdot -1 \cdot ((0 \cdot {x}^{3} + 15 \cdot 3 \cdot {x}^{2} \cdot 1) + 0) \cdot 15 \cdot 3 \cdot {x}^{2} + \cos((15 \cdot {x}^{3} + 9)) \cdot (0 \cdot 3 \cdot {x}^{2} + 15 \cdot (0 \cdot {x}^{2} + 3 \cdot 2 \cdot {x}^{1} \cdot 1))) + ((0 \cdot {(\cos((15 \cdot x - 7)))}^{2} + 3 \cdot 2 \cdot {(\cos((15 \cdot x - 7)))}^{1} \cdot \sin((15 \cdot x - 7)) \cdot -1 \cdot ((0 \cdot x + 15) - 0)) \cdot \sin((15 \cdot x - 7)) \cdot -1 \cdot 15 + 3 \cdot {(\cos((15 \cdot x - 7)))}^{2} \cdot ((\cos((15 \cdot x - 7)) \cdot ((0 \cdot x + 15) - 0) \cdot -1 + \sin((15 \cdot x - 7)) \cdot 0) \cdot 15 + \sin((15 \cdot x - 7)) \cdot -1 \cdot 0)))
+\end{equation}
+
+После базовых упрощений:
+\begin{equation}
+    ((\sin((15 \cdot {x}^{3} + 9)) \cdot -1 \cdot 15 \cdot 3 \cdot {x}^{2} \cdot 15 \cdot 3 \cdot {x}^{2} + \cos((15 \cdot {x}^{3} + 9)) \cdot 15 \cdot 3 \cdot 2 \cdot x) + (3 \cdot 2 \cdot \cos((15 \cdot x - 7)) \cdot \sin((15 \cdot x - 7)) \cdot -1 \cdot 15 \cdot \sin((15 \cdot x - 7)) \cdot -1 \cdot 15 + 3 \cdot {(\cos((15 \cdot x - 7)))}^{2} \cdot \cos((15 \cdot x - 7)) \cdot 15 \cdot -1 \cdot 15))
 \end{equation}
 
 После упрощения (порядок 2):
 \begin{equation}
-    ((\sin(x) \cdot -1 \cdot x + \cos(x)) + \cos(x))
+    ((\sin((15 \cdot {x}^{3} + 9)) \cdot -1 \cdot 15 \cdot 3 \cdot {x}^{2} \cdot 15 \cdot 3 \cdot {x}^{2} + \cos((15 \cdot {x}^{3} + 9)) \cdot 15 \cdot 3 \cdot 2 \cdot x) + (3 \cdot 2 \cdot \cos((15 \cdot x - 7)) \cdot \sin((15 \cdot x - 7)) \cdot -1 \cdot 15 \cdot \sin((15 \cdot x - 7)) \cdot -1 \cdot 15 + 3 \cdot {(\cos((15 \cdot x - 7)))}^{2} \cdot \cos((15 \cdot x - 7)) \cdot 15 \cdot -1 \cdot 15))
 \end{equation}
 
 Итоговая упрощённая производная:
 \begin{equation}
-    ((\sin(x) \cdot -1 \cdot x + \cos(x)) + \cos(x))
+    ((\sin((15 \cdot {x}^{3} + 9)) \cdot -1 \cdot 15 \cdot 3 \cdot {x}^{2} \cdot 15 \cdot 3 \cdot {x}^{2} + \cos((15 \cdot {x}^{3} + 9)) \cdot 15 \cdot 3 \cdot 2 \cdot x) + (3 \cdot 2 \cdot \cos((15 \cdot x - 7)) \cdot \sin((15 \cdot x - 7)) \cdot -1 \cdot 15 \cdot \sin((15 \cdot x - 7)) \cdot -1 \cdot 15 + 3 \cdot {(\cos((15 \cdot x - 7)))}^{2} \cdot \cos((15 \cdot x - 7)) \cdot 15 \cdot -1 \cdot 15))
 \end{equation}
 
 \end{document}

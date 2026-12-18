@@ -4,27 +4,79 @@ digraph Tree {
     ranksep=0.8;
     splines=curved;
     node [fontname="Arial"];
-    node_00F76BA0 [shape=Mrecord, style=filled, fillcolor="#FFB3BA", label="{ OP | + }"];
-    node_00F76A40 [shape=Mrecord, style=filled, fillcolor="#FFB3BA", label="{ OP | + }"];
-    node_00F76A80 [shape=Mrecord, style=filled, fillcolor="#FFB3BA", label="{ OP | * }"];
-    node_00F76CE0 [shape=Mrecord, style=filled, fillcolor="#FFB3BA", label="{ OP | * }"];
-    node_00F76AC0 [shape=Mrecord, style=filled, fillcolor="#FFB3BA", label="{ OP | sin }"];
-    node_00F76A60 [shape=Mrecord, style=filled, fillcolor="#BAE1FF", label="{ VAR | x }"];
-    node_00F76AC0 -> node_00F76A60 
-    node_00F76CE0 -> node_00F76AC0 
-    node_00F76C60 [shape=Mrecord, style=filled, fillcolor="#BAFFC9", label="{ NUM | -1 }"];
-    node_00F76CE0 -> node_00F76C60 
-    node_00F76A80 -> node_00F76CE0 
-    node_00F76980 [shape=Mrecord, style=filled, fillcolor="#BAE1FF", label="{ VAR | x }"];
-    node_00F76A80 -> node_00F76980 
-    node_00F76A40 -> node_00F76A80 
-    node_00F76B40 [shape=Mrecord, style=filled, fillcolor="#FFB3BA", label="{ OP | cos }"];
-    node_00F76AA0 [shape=Mrecord, style=filled, fillcolor="#BAE1FF", label="{ VAR | x }"];
-    node_00F76B40 -> node_00F76AA0 
-    node_00F76A40 -> node_00F76B40 
-    node_00F76BA0 -> node_00F76A40 
-    node_00F76CC0 [shape=Mrecord, style=filled, fillcolor="#FFB3BA", label="{ OP | cos }"];
-    node_00F76AE0 [shape=Mrecord, style=filled, fillcolor="#BAE1FF", label="{ VAR | x }"];
-    node_00F76CC0 -> node_00F76AE0 
-    node_00F76BA0 -> node_00F76CC0 
+    node_00E877F0 [shape=Mrecord, style=filled, fillcolor="#FFB3BA", label="{ OP | + }"];
+    node_00E871D0 [shape=Mrecord, style=filled, fillcolor="#FFB3BA", label="{ OP | * }"];
+    node_00E85BB8 [shape=Mrecord, style=filled, fillcolor="#FFB3BA", label="{ OP | cos }"];
+    node_00E85978 [shape=Mrecord, style=filled, fillcolor="#FFB3BA", label="{ OP | + }"];
+    node_00E85AD8 [shape=Mrecord, style=filled, fillcolor="#FFB3BA", label="{ OP | * }"];
+    node_00E85CD8 [shape=Mrecord, style=filled, fillcolor="#BAFFC9", label="{ NUM | 15 }"];
+    node_00E85AD8 -> node_00E85CD8 
+    node_00E85AF8 [shape=Mrecord, style=filled, fillcolor="#FFB3BA", label="{ OP | ^ }"];
+    node_00E85B98 [shape=Mrecord, style=filled, fillcolor="#BAE1FF", label="{ VAR | x }"];
+    node_00E85AF8 -> node_00E85B98 
+    node_00E85C38 [shape=Mrecord, style=filled, fillcolor="#BAFFC9", label="{ NUM | 3 }"];
+    node_00E85AF8 -> node_00E85C38 
+    node_00E85AD8 -> node_00E85AF8 
+    node_00E85978 -> node_00E85AD8 
+    node_00E85A78 [shape=Mrecord, style=filled, fillcolor="#BAFFC9", label="{ NUM | 9 }"];
+    node_00E85978 -> node_00E85A78 
+    node_00E85BB8 -> node_00E85978 
+    node_00E871D0 -> node_00E85BB8 
+    node_00E874F0 [shape=Mrecord, style=filled, fillcolor="#FFB3BA", label="{ OP | * }"];
+    node_00E874B0 [shape=Mrecord, style=filled, fillcolor="#BAFFC9", label="{ NUM | 15 }"];
+    node_00E874F0 -> node_00E874B0 
+    node_00E872B0 [shape=Mrecord, style=filled, fillcolor="#FFB3BA", label="{ OP | * }"];
+    node_00E85CF8 [shape=Mrecord, style=filled, fillcolor="#BAFFC9", label="{ NUM | 3 }"];
+    node_00E872B0 -> node_00E85CF8 
+    node_00E87570 [shape=Mrecord, style=filled, fillcolor="#FFB3BA", label="{ OP | ^ }"];
+    node_00E85C58 [shape=Mrecord, style=filled, fillcolor="#BAE1FF", label="{ VAR | x }"];
+    node_00E87570 -> node_00E85C58 
+    node_00E85D38 [shape=Mrecord, style=filled, fillcolor="#BAFFC9", label="{ NUM | 2 }"];
+    node_00E87570 -> node_00E85D38 
+    node_00E872B0 -> node_00E87570 
+    node_00E874F0 -> node_00E872B0 
+    node_00E871D0 -> node_00E874F0 
+    node_00E877F0 -> node_00E871D0 
+    node_00E87630 [shape=Mrecord, style=filled, fillcolor="#FFB3BA", label="{ OP | * }"];
+    node_00E87330 [shape=Mrecord, style=filled, fillcolor="#FFB3BA", label="{ OP | * }"];
+    node_00E87210 [shape=Mrecord, style=filled, fillcolor="#BAFFC9", label="{ NUM | 3 }"];
+    node_00E87330 -> node_00E87210 
+    node_00E872D0 [shape=Mrecord, style=filled, fillcolor="#FFB3BA", label="{ OP | ^ }"];
+    node_00E87270 [shape=Mrecord, style=filled, fillcolor="#FFB3BA", label="{ OP | cos }"];
+    node_00E87530 [shape=Mrecord, style=filled, fillcolor="#FFB3BA", label="{ OP | - }"];
+    node_00E87230 [shape=Mrecord, style=filled, fillcolor="#FFB3BA", label="{ OP | * }"];
+    node_00E87510 [shape=Mrecord, style=filled, fillcolor="#BAFFC9", label="{ NUM | 15 }"];
+    node_00E87230 -> node_00E87510 
+    node_00E87450 [shape=Mrecord, style=filled, fillcolor="#BAE1FF", label="{ VAR | x }"];
+    node_00E87230 -> node_00E87450 
+    node_00E87530 -> node_00E87230 
+    node_00E87250 [shape=Mrecord, style=filled, fillcolor="#BAFFC9", label="{ NUM | 7 }"];
+    node_00E87530 -> node_00E87250 
+    node_00E87270 -> node_00E87530 
+    node_00E872D0 -> node_00E87270 
+    node_00E87290 [shape=Mrecord, style=filled, fillcolor="#BAFFC9", label="{ NUM | 2 }"];
+    node_00E872D0 -> node_00E87290 
+    node_00E87330 -> node_00E872D0 
+    node_00E87630 -> node_00E87330 
+    node_00E875F0 [shape=Mrecord, style=filled, fillcolor="#FFB3BA", label="{ OP | * }"];
+    node_00E87430 [shape=Mrecord, style=filled, fillcolor="#FFB3BA", label="{ OP | * }"];
+    node_00E87390 [shape=Mrecord, style=filled, fillcolor="#FFB3BA", label="{ OP | sin }"];
+    node_00E87370 [shape=Mrecord, style=filled, fillcolor="#FFB3BA", label="{ OP | - }"];
+    node_00E87350 [shape=Mrecord, style=filled, fillcolor="#FFB3BA", label="{ OP | * }"];
+    node_00E87550 [shape=Mrecord, style=filled, fillcolor="#BAFFC9", label="{ NUM | 15 }"];
+    node_00E87350 -> node_00E87550 
+    node_00E87310 [shape=Mrecord, style=filled, fillcolor="#BAE1FF", label="{ VAR | x }"];
+    node_00E87350 -> node_00E87310 
+    node_00E87370 -> node_00E87350 
+    node_00E873F0 [shape=Mrecord, style=filled, fillcolor="#BAFFC9", label="{ NUM | 7 }"];
+    node_00E87370 -> node_00E873F0 
+    node_00E87390 -> node_00E87370 
+    node_00E87430 -> node_00E87390 
+    node_00E873B0 [shape=Mrecord, style=filled, fillcolor="#BAFFC9", label="{ NUM | -1 }"];
+    node_00E87430 -> node_00E873B0 
+    node_00E875F0 -> node_00E87430 
+    node_00E878B0 [shape=Mrecord, style=filled, fillcolor="#BAFFC9", label="{ NUM | 15 }"];
+    node_00E875F0 -> node_00E878B0 
+    node_00E87630 -> node_00E875F0 
+    node_00E877F0 -> node_00E87630 
 }

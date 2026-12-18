@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.12.17)  17 DEC 2026 21:34
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.12.17)  18 DEC 2026 11:20
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -392,8 +392,169 @@ LaTeX Info: Redefining \th on input line 5.
 
 [1
 
-{C:/Users/grish/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}] [1]
-[2] (report.aux)
+{C:/Users/grish/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}]
+Overfull \hbox (94.22714pt too wide) detected at line 83
+[]\OT1/cmr/m/n/12 ([]((15 \OMS/cmsy/m/n/12 ^^A \OML/cmm/m/it/12 x[] \OT1/cmr/m/
+n/12 + 9)) \OMS/cmsy/m/n/12 ^^A \OT1/cmr/m/n/12 ((0 \OMS/cmsy/m/n/12 ^^A \OML/c
+mm/m/it/12 x[] \OT1/cmr/m/n/12 + 15 \OMS/cmsy/m/n/12 ^^A \OT1/cmr/m/n/12 3 \OMS
+/cmsy/m/n/12 ^^A \OML/cmm/m/it/12 x[] \OMS/cmsy/m/n/12 ^^A \OT1/cmr/m/n/12 1) +
+ 0) + 3 \OMS/cmsy/m/n/12 ^^A [][] ^^A []\OT1/cmr/m/n/12 ((15 \OMS/cmsy/m/n/12 ^
+^A \OML/cmm/m/it/12 x \OMS/cmsy/m/n/12 ^^@ \OT1/cmr/m/n/12 7)) \OMS/cmsy/m/n/12
+ ^^A ^^@\OT1/cmr/m/n/12 1 \OMS/cmsy/m/n/12 ^^A \OT1/cmr/m/n/12 ((0 \OMS/cmsy/m/
+n/12 ^^A \OML/cmm/m/it/12 x \OT1/cmr/m/n/12 + 15 \OMS/cmsy/m/n/12 ^^A \OT1/cmr/
+m/n/12 1) \OMS/cmsy/m/n/12 ^^@ \OT1/cmr/m/n/12 0))
+ []
+
+
+Overfull \hbox (85.01886pt too wide) detected at line 88
+[]\OT1/cmr/m/n/12 ([]((15 \OMS/cmsy/m/n/12 ^^A \OML/cmm/m/it/12 x[] \OT1/cmr/m/
+n/12 + 9)) \OMS/cmsy/m/n/12 ^^A \OT1/cmr/m/n/12 ((0 \OMS/cmsy/m/n/12 ^^A \OML/c
+mm/m/it/12 x[] \OT1/cmr/m/n/12 + 15 \OMS/cmsy/m/n/12 ^^A \OT1/cmr/m/n/12 3 \OMS
+/cmsy/m/n/12 ^^A \OML/cmm/m/it/12 x[] \OMS/cmsy/m/n/12 ^^A \OT1/cmr/m/n/12 1) +
+ 0) + 3 \OMS/cmsy/m/n/12 ^^A [][] ^^A []\OT1/cmr/m/n/12 ((15 \OMS/cmsy/m/n/12 ^
+^A \OML/cmm/m/it/12 x \OMS/cmsy/m/n/12 ^^@ \OT1/cmr/m/n/12 7)) \OMS/cmsy/m/n/12
+ ^^A ^^@\OT1/cmr/m/n/12 1 \OMS/cmsy/m/n/12 ^^A \OT1/cmr/m/n/12 ((0 \OMS/cmsy/m/
+n/12 ^^A \OML/cmm/m/it/12 x \OT1/cmr/m/n/12 + 15) \OMS/cmsy/m/n/12 ^^@ \OT1/cmr
+/m/n/12 0))
+ []
+
+[1] [2] [3]
+Overfull \hbox (1154.30183pt too wide) detected at line 203
+[]\OT1/cmr/m/n/12 (([]((15 \OMS/cmsy/m/n/12 ^^A \OML/cmm/m/it/12 x[] \OT1/cmr/m
+/n/12 + 9)) \OMS/cmsy/m/n/12 ^^A ^^@\OT1/cmr/m/n/12 1 \OMS/cmsy/m/n/12 ^^A \OT1
+/cmr/m/n/12 ((0 \OMS/cmsy/m/n/12 ^^A \OML/cmm/m/it/12 x[] \OT1/cmr/m/n/12 + 15 
+\OMS/cmsy/m/n/12 ^^A \OT1/cmr/m/n/12 3 \OMS/cmsy/m/n/12 ^^A \OML/cmm/m/it/12 x[
+] \OMS/cmsy/m/n/12 ^^A \OT1/cmr/m/n/12 1) + 0) \OMS/cmsy/m/n/12 ^^A \OT1/cmr/m/
+n/12 15 \OMS/cmsy/m/n/12 ^^A \OT1/cmr/m/n/12 3 \OMS/cmsy/m/n/12 ^^A \OML/cmm/m/
+it/12 x[] \OT1/cmr/m/n/12 + []((15 \OMS/cmsy/m/n/12 ^^A \OML/cmm/m/it/12 x[] \O
+T1/cmr/m/n/12 + 9)) \OMS/cmsy/m/n/12 ^^A \OT1/cmr/m/n/12 (0 \OMS/cmsy/m/n/12 ^^
+A \OT1/cmr/m/n/12 3 \OMS/cmsy/m/n/12 ^^A \OML/cmm/m/it/12 x[] \OT1/cmr/m/n/12 +
+ 15 \OMS/cmsy/m/n/12 ^^A \OT1/cmr/m/n/12 (0 \OMS/cmsy/m/n/12 ^^A \OML/cmm/m/it/
+12 x[] \OT1/cmr/m/n/12 + 3 \OMS/cmsy/m/n/12 ^^A \OT1/cmr/m/n/12 2 \OMS/cmsy/m/n
+/12 ^^A \OML/cmm/m/it/12 x[] \OMS/cmsy/m/n/12 ^^A \OT1/cmr/m/n/12 1))) + ((0 \O
+MS/cmsy/m/n/12 ^^A [][] \OT1/cmr/m/n/12 + 3 \OMS/cmsy/m/n/12 ^^A \OT1/cmr/m/n/1
+2 2 \OMS/cmsy/m/n/12 ^^A [][] ^^A []\OT1/cmr/m/n/12 ((15 \OMS/cmsy/m/n/12 ^^A \
+OML/cmm/m/it/12 x \OMS/cmsy/m/n/12 ^^@ \OT1/cmr/m/n/12 7)) \OMS/cmsy/m/n/12 ^^A
+ ^^@\OT1/cmr/m/n/12 1 \OMS/cmsy/m/n/12 ^^A \OT1/cmr/m/n/12 ((0 \OMS/cmsy/m/n/12
+ ^^A \OML/cmm/m/it/12 x \OT1/cmr/m/n/12 + 15 \OMS/cmsy/m/n/12 ^^A \OT1/cmr/m/n/
+12 1) \OMS/cmsy/m/n/12 ^^@ \OT1/cmr/m/n/12 0)) \OMS/cmsy/m/n/12 ^^A []\OT1/cmr/
+m/n/12 ((15 \OMS/cmsy/m/n/12 ^^A \OML/cmm/m/it/12 x \OMS/cmsy/m/n/12 ^^@ \OT1/c
+mr/m/n/12 7)) \OMS/cmsy/m/n/12 ^^A ^^@\OT1/cmr/m/n/12 1 \OMS/cmsy/m/n/12 ^^A \O
+T1/cmr/m/n/12 15 + 3 \OMS/cmsy/m/n/12 ^^A [][] ^^A \OT1/cmr/m/n/12 (([]((15 \OM
+S/cmsy/m/n/12 ^^A \OML/cmm/m/it/12 x \OMS/cmsy/m/n/12 ^^@ \OT1/cmr/m/n/12 7)) \
+OMS/cmsy/m/n/12 ^^A \OT1/cmr/m/n/12 ((0 \OMS/cmsy/m/n/12 ^^A \OML/cmm/m/it/12 x
+ \OT1/cmr/m/n/12 + 15 \OMS/cmsy/m/n/12 ^^A \OT1/cmr/m/n/12 1) \OMS/cmsy/m/n/12 
+^^@ \OT1/cmr/m/n/12 0) \OMS/cmsy/m/n/12 ^^A ^^@\OT1/cmr/m/n/12 1 + []((15 \OMS/
+cmsy/m/n/12 ^^A \OML/cmm/m/it/12 x \OMS/cmsy/m/n/12 ^^@ \OT1/cmr/m/n/12 7)) \OM
+S/cmsy/m/n/12 ^^A \OT1/cmr/m/n/12 0) \OMS/cmsy/m/n/12 ^^A \OT1/cmr/m/n/12 15 + 
+[]((15 \OMS/cmsy/m/n/12 ^^A \OML/cmm/m/it/12 x \OMS/cmsy/m/n/12 ^^@ \OT1/cmr/m/
+n/12 7)) \OMS/cmsy/m/n/12 ^^A ^^@\OT1/cmr/m/n/12 1 \OMS/cmsy/m/n/12 ^^A \OT1/cm
+r/m/n/12 0)))
+ []
+
+
+Overfull \hbox (1135.88527pt too wide) detected at line 208
+[]\OT1/cmr/m/n/12 (([]((15 \OMS/cmsy/m/n/12 ^^A \OML/cmm/m/it/12 x[] \OT1/cmr/m
+/n/12 + 9)) \OMS/cmsy/m/n/12 ^^A ^^@\OT1/cmr/m/n/12 1 \OMS/cmsy/m/n/12 ^^A \OT1
+/cmr/m/n/12 ((0 \OMS/cmsy/m/n/12 ^^A \OML/cmm/m/it/12 x[] \OT1/cmr/m/n/12 + 15 
+\OMS/cmsy/m/n/12 ^^A \OT1/cmr/m/n/12 3 \OMS/cmsy/m/n/12 ^^A \OML/cmm/m/it/12 x[
+] \OMS/cmsy/m/n/12 ^^A \OT1/cmr/m/n/12 1) + 0) \OMS/cmsy/m/n/12 ^^A \OT1/cmr/m/
+n/12 15 \OMS/cmsy/m/n/12 ^^A \OT1/cmr/m/n/12 3 \OMS/cmsy/m/n/12 ^^A \OML/cmm/m/
+it/12 x[] \OT1/cmr/m/n/12 + []((15 \OMS/cmsy/m/n/12 ^^A \OML/cmm/m/it/12 x[] \O
+T1/cmr/m/n/12 + 9)) \OMS/cmsy/m/n/12 ^^A \OT1/cmr/m/n/12 (0 \OMS/cmsy/m/n/12 ^^
+A \OT1/cmr/m/n/12 3 \OMS/cmsy/m/n/12 ^^A \OML/cmm/m/it/12 x[] \OT1/cmr/m/n/12 +
+ 15 \OMS/cmsy/m/n/12 ^^A \OT1/cmr/m/n/12 (0 \OMS/cmsy/m/n/12 ^^A \OML/cmm/m/it/
+12 x[] \OT1/cmr/m/n/12 + 3 \OMS/cmsy/m/n/12 ^^A \OT1/cmr/m/n/12 2 \OMS/cmsy/m/n
+/12 ^^A \OML/cmm/m/it/12 x[] \OMS/cmsy/m/n/12 ^^A \OT1/cmr/m/n/12 1))) + ((0 \O
+MS/cmsy/m/n/12 ^^A [][] \OT1/cmr/m/n/12 + 3 \OMS/cmsy/m/n/12 ^^A \OT1/cmr/m/n/1
+2 2 \OMS/cmsy/m/n/12 ^^A [][] ^^A []\OT1/cmr/m/n/12 ((15 \OMS/cmsy/m/n/12 ^^A \
+OML/cmm/m/it/12 x \OMS/cmsy/m/n/12 ^^@ \OT1/cmr/m/n/12 7)) \OMS/cmsy/m/n/12 ^^A
+ ^^@\OT1/cmr/m/n/12 1 \OMS/cmsy/m/n/12 ^^A \OT1/cmr/m/n/12 ((0 \OMS/cmsy/m/n/12
+ ^^A \OML/cmm/m/it/12 x \OT1/cmr/m/n/12 + 15) \OMS/cmsy/m/n/12 ^^@ \OT1/cmr/m/n
+/12 0)) \OMS/cmsy/m/n/12 ^^A []\OT1/cmr/m/n/12 ((15 \OMS/cmsy/m/n/12 ^^A \OML/c
+mm/m/it/12 x \OMS/cmsy/m/n/12 ^^@ \OT1/cmr/m/n/12 7)) \OMS/cmsy/m/n/12 ^^A ^^@\
+OT1/cmr/m/n/12 1 \OMS/cmsy/m/n/12 ^^A \OT1/cmr/m/n/12 15 + 3 \OMS/cmsy/m/n/12 ^
+^A [][] ^^A \OT1/cmr/m/n/12 (([]((15 \OMS/cmsy/m/n/12 ^^A \OML/cmm/m/it/12 x \O
+MS/cmsy/m/n/12 ^^@ \OT1/cmr/m/n/12 7)) \OMS/cmsy/m/n/12 ^^A \OT1/cmr/m/n/12 ((0
+ \OMS/cmsy/m/n/12 ^^A \OML/cmm/m/it/12 x \OT1/cmr/m/n/12 + 15) \OMS/cmsy/m/n/12
+ ^^@ \OT1/cmr/m/n/12 0) \OMS/cmsy/m/n/12 ^^A ^^@\OT1/cmr/m/n/12 1 + []((15 \OMS
+/cmsy/m/n/12 ^^A \OML/cmm/m/it/12 x \OMS/cmsy/m/n/12 ^^@ \OT1/cmr/m/n/12 7)) \O
+MS/cmsy/m/n/12 ^^A \OT1/cmr/m/n/12 0) \OMS/cmsy/m/n/12 ^^A \OT1/cmr/m/n/12 15 +
+ []((15 \OMS/cmsy/m/n/12 ^^A \OML/cmm/m/it/12 x \OMS/cmsy/m/n/12 ^^@ \OT1/cmr/m
+/n/12 7)) \OMS/cmsy/m/n/12 ^^A ^^@\OT1/cmr/m/n/12 1 \OMS/cmsy/m/n/12 ^^A \OT1/c
+mr/m/n/12 0)))
+ []
+
+
+Overfull \hbox (485.1663pt too wide) detected at line 213
+[]\OT1/cmr/m/n/12 (([]((15 \OMS/cmsy/m/n/12 ^^A \OML/cmm/m/it/12 x[] \OT1/cmr/m
+/n/12 + 9)) \OMS/cmsy/m/n/12 ^^A ^^@\OT1/cmr/m/n/12 1 \OMS/cmsy/m/n/12 ^^A \OT1
+/cmr/m/n/12 15 \OMS/cmsy/m/n/12 ^^A \OT1/cmr/m/n/12 3 \OMS/cmsy/m/n/12 ^^A \OML
+/cmm/m/it/12 x[] \OMS/cmsy/m/n/12 ^^A \OT1/cmr/m/n/12 15 \OMS/cmsy/m/n/12 ^^A \
+OT1/cmr/m/n/12 3 \OMS/cmsy/m/n/12 ^^A \OML/cmm/m/it/12 x[] \OT1/cmr/m/n/12 + []
+((15 \OMS/cmsy/m/n/12 ^^A \OML/cmm/m/it/12 x[] \OT1/cmr/m/n/12 + 9)) \OMS/cmsy/
+m/n/12 ^^A \OT1/cmr/m/n/12 15 \OMS/cmsy/m/n/12 ^^A \OT1/cmr/m/n/12 3 \OMS/cmsy/
+m/n/12 ^^A \OT1/cmr/m/n/12 2 \OMS/cmsy/m/n/12 ^^A \OML/cmm/m/it/12 x\OT1/cmr/m/
+n/12 ) + (3 \OMS/cmsy/m/n/12 ^^A \OT1/cmr/m/n/12 2 \OMS/cmsy/m/n/12 ^^A []\OT1/
+cmr/m/n/12 ((15 \OMS/cmsy/m/n/12 ^^A \OML/cmm/m/it/12 x \OMS/cmsy/m/n/12 ^^@ \O
+T1/cmr/m/n/12 7)) \OMS/cmsy/m/n/12 ^^A []\OT1/cmr/m/n/12 ((15 \OMS/cmsy/m/n/12 
+^^A \OML/cmm/m/it/12 x \OMS/cmsy/m/n/12 ^^@ \OT1/cmr/m/n/12 7)) \OMS/cmsy/m/n/1
+2 ^^A ^^@\OT1/cmr/m/n/12 1 \OMS/cmsy/m/n/12 ^^A \OT1/cmr/m/n/12 15 \OMS/cmsy/m/
+n/12 ^^A []\OT1/cmr/m/n/12 ((15 \OMS/cmsy/m/n/12 ^^A \OML/cmm/m/it/12 x \OMS/cm
+sy/m/n/12 ^^@ \OT1/cmr/m/n/12 7)) \OMS/cmsy/m/n/12 ^^A ^^@\OT1/cmr/m/n/12 1 \OM
+S/cmsy/m/n/12 ^^A \OT1/cmr/m/n/12 15 + 3 \OMS/cmsy/m/n/12 ^^A [][] ^^A []\OT1/c
+mr/m/n/12 ((15 \OMS/cmsy/m/n/12 ^^A \OML/cmm/m/it/12 x \OMS/cmsy/m/n/12 ^^@ \OT
+1/cmr/m/n/12 7)) \OMS/cmsy/m/n/12 ^^A \OT1/cmr/m/n/12 15 \OMS/cmsy/m/n/12 ^^A ^
+^@\OT1/cmr/m/n/12 1 \OMS/cmsy/m/n/12 ^^A \OT1/cmr/m/n/12 15))
+ []
+
+
+Overfull \hbox (485.1663pt too wide) detected at line 218
+[]\OT1/cmr/m/n/12 (([]((15 \OMS/cmsy/m/n/12 ^^A \OML/cmm/m/it/12 x[] \OT1/cmr/m
+/n/12 + 9)) \OMS/cmsy/m/n/12 ^^A ^^@\OT1/cmr/m/n/12 1 \OMS/cmsy/m/n/12 ^^A \OT1
+/cmr/m/n/12 15 \OMS/cmsy/m/n/12 ^^A \OT1/cmr/m/n/12 3 \OMS/cmsy/m/n/12 ^^A \OML
+/cmm/m/it/12 x[] \OMS/cmsy/m/n/12 ^^A \OT1/cmr/m/n/12 15 \OMS/cmsy/m/n/12 ^^A \
+OT1/cmr/m/n/12 3 \OMS/cmsy/m/n/12 ^^A \OML/cmm/m/it/12 x[] \OT1/cmr/m/n/12 + []
+((15 \OMS/cmsy/m/n/12 ^^A \OML/cmm/m/it/12 x[] \OT1/cmr/m/n/12 + 9)) \OMS/cmsy/
+m/n/12 ^^A \OT1/cmr/m/n/12 15 \OMS/cmsy/m/n/12 ^^A \OT1/cmr/m/n/12 3 \OMS/cmsy/
+m/n/12 ^^A \OT1/cmr/m/n/12 2 \OMS/cmsy/m/n/12 ^^A \OML/cmm/m/it/12 x\OT1/cmr/m/
+n/12 ) + (3 \OMS/cmsy/m/n/12 ^^A \OT1/cmr/m/n/12 2 \OMS/cmsy/m/n/12 ^^A []\OT1/
+cmr/m/n/12 ((15 \OMS/cmsy/m/n/12 ^^A \OML/cmm/m/it/12 x \OMS/cmsy/m/n/12 ^^@ \O
+T1/cmr/m/n/12 7)) \OMS/cmsy/m/n/12 ^^A []\OT1/cmr/m/n/12 ((15 \OMS/cmsy/m/n/12 
+^^A \OML/cmm/m/it/12 x \OMS/cmsy/m/n/12 ^^@ \OT1/cmr/m/n/12 7)) \OMS/cmsy/m/n/1
+2 ^^A ^^@\OT1/cmr/m/n/12 1 \OMS/cmsy/m/n/12 ^^A \OT1/cmr/m/n/12 15 \OMS/cmsy/m/
+n/12 ^^A []\OT1/cmr/m/n/12 ((15 \OMS/cmsy/m/n/12 ^^A \OML/cmm/m/it/12 x \OMS/cm
+sy/m/n/12 ^^@ \OT1/cmr/m/n/12 7)) \OMS/cmsy/m/n/12 ^^A ^^@\OT1/cmr/m/n/12 1 \OM
+S/cmsy/m/n/12 ^^A \OT1/cmr/m/n/12 15 + 3 \OMS/cmsy/m/n/12 ^^A [][] ^^A []\OT1/c
+mr/m/n/12 ((15 \OMS/cmsy/m/n/12 ^^A \OML/cmm/m/it/12 x \OMS/cmsy/m/n/12 ^^@ \OT
+1/cmr/m/n/12 7)) \OMS/cmsy/m/n/12 ^^A \OT1/cmr/m/n/12 15 \OMS/cmsy/m/n/12 ^^A ^
+^@\OT1/cmr/m/n/12 1 \OMS/cmsy/m/n/12 ^^A \OT1/cmr/m/n/12 15))
+ []
+
+
+Overfull \hbox (485.1663pt too wide) detected at line 223
+[]\OT1/cmr/m/n/12 (([]((15 \OMS/cmsy/m/n/12 ^^A \OML/cmm/m/it/12 x[] \OT1/cmr/m
+/n/12 + 9)) \OMS/cmsy/m/n/12 ^^A ^^@\OT1/cmr/m/n/12 1 \OMS/cmsy/m/n/12 ^^A \OT1
+/cmr/m/n/12 15 \OMS/cmsy/m/n/12 ^^A \OT1/cmr/m/n/12 3 \OMS/cmsy/m/n/12 ^^A \OML
+/cmm/m/it/12 x[] \OMS/cmsy/m/n/12 ^^A \OT1/cmr/m/n/12 15 \OMS/cmsy/m/n/12 ^^A \
+OT1/cmr/m/n/12 3 \OMS/cmsy/m/n/12 ^^A \OML/cmm/m/it/12 x[] \OT1/cmr/m/n/12 + []
+((15 \OMS/cmsy/m/n/12 ^^A \OML/cmm/m/it/12 x[] \OT1/cmr/m/n/12 + 9)) \OMS/cmsy/
+m/n/12 ^^A \OT1/cmr/m/n/12 15 \OMS/cmsy/m/n/12 ^^A \OT1/cmr/m/n/12 3 \OMS/cmsy/
+m/n/12 ^^A \OT1/cmr/m/n/12 2 \OMS/cmsy/m/n/12 ^^A \OML/cmm/m/it/12 x\OT1/cmr/m/
+n/12 ) + (3 \OMS/cmsy/m/n/12 ^^A \OT1/cmr/m/n/12 2 \OMS/cmsy/m/n/12 ^^A []\OT1/
+cmr/m/n/12 ((15 \OMS/cmsy/m/n/12 ^^A \OML/cmm/m/it/12 x \OMS/cmsy/m/n/12 ^^@ \O
+T1/cmr/m/n/12 7)) \OMS/cmsy/m/n/12 ^^A []\OT1/cmr/m/n/12 ((15 \OMS/cmsy/m/n/12 
+^^A \OML/cmm/m/it/12 x \OMS/cmsy/m/n/12 ^^@ \OT1/cmr/m/n/12 7)) \OMS/cmsy/m/n/1
+2 ^^A ^^@\OT1/cmr/m/n/12 1 \OMS/cmsy/m/n/12 ^^A \OT1/cmr/m/n/12 15 \OMS/cmsy/m/
+n/12 ^^A []\OT1/cmr/m/n/12 ((15 \OMS/cmsy/m/n/12 ^^A \OML/cmm/m/it/12 x \OMS/cm
+sy/m/n/12 ^^@ \OT1/cmr/m/n/12 7)) \OMS/cmsy/m/n/12 ^^A ^^@\OT1/cmr/m/n/12 1 \OM
+S/cmsy/m/n/12 ^^A \OT1/cmr/m/n/12 15 + 3 \OMS/cmsy/m/n/12 ^^A [][] ^^A []\OT1/c
+mr/m/n/12 ((15 \OMS/cmsy/m/n/12 ^^A \OML/cmm/m/it/12 x \OMS/cmsy/m/n/12 ^^@ \OT
+1/cmr/m/n/12 7)) \OMS/cmsy/m/n/12 ^^A \OT1/cmr/m/n/12 15 \OMS/cmsy/m/n/12 ^^A ^
+^@\OT1/cmr/m/n/12 1 \OMS/cmsy/m/n/12 ^^A \OT1/cmr/m/n/12 15))
+ []
+
+[4] (report.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
@@ -402,11 +563,11 @@ L3 programming layer <2025-12-24>
 Here is how much of TeX's memory you used:
  2953 strings out of 467871
  45428 string characters out of 5418375
- 460947 words of memory out of 5000000
+ 465947 words of memory out of 5000000
  31846 multiletter control sequences out of 15000+600000
  640010 words of font info for 68 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 56i,6n,65p,237b,196s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 56i,6n,65p,712b,196s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <C:\Users\grish\AppData\Local\MiKTeX\fonts/pk/ljfour/lh/lh-t2a/dpi600\larm12
 00.pk> <C:\Users\grish\AppData\Local\MiKTeX\fonts/pk/ljfour/lh/lh-t2a/dpi600\la
 bx1440.pk> <C:\Users\grish\AppData\Local\MiKTeX\fonts/pk/ljfour/lh/lh-t2a/dpi60
@@ -418,10 +579,11 @@ lh-t2a/dpi600\labx2488.pk> <C:\Users\grish\AppData\Local\MiKTeX\fonts/pk/ljfour
 ts/type1/public/amsfonts/cm/cmmi12.pfb><C:/Users/grish/AppData/Local/Programs/M
 iKTeX/fonts/type1/public/amsfonts/cm/cmmi8.pfb><C:/Users/grish/AppData/Local/Pr
 ograms/MiKTeX/fonts/type1/public/amsfonts/cm/cmr12.pfb><C:/Users/grish/AppData/
-Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb>
-Output written on report.pdf (3 pages, 107404 bytes).
+Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr8.pfb><C:/Users/grish/A
+ppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb>
+Output written on report.pdf (5 pages, 120145 bytes).
 PDF statistics:
- 222 PDF objects out of 1000 (max. 8388607)
+ 233 PDF objects out of 1000 (max. 8388607)
  0 named destinations out of 1000 (max. 500000)
  1 words of extra memory for PDF output out of 10000 (max. 10000000)
 

@@ -150,7 +150,7 @@ const char* OpToStr (cmd_n oper)
         case SUB:  return "-";
         case MULL: return "*";
         case DIV:  return "/";
-        //TODO case POW: return "^";
+        case POW:  return "^";
         case SIN:  return "sin";
         case COS:  return "cos";
         default:   return nullptr;
@@ -547,10 +547,70 @@ err_t DiffCos (const node_t* node, char diff_var, node_t** out LATEX_PARAM)
     return err;
 }
 
-#undef _DL
-#undef _DR
-#undef _CL
-#undef _CR
+static err_t BuildReducedPow (const node_t* base_node, double pow, node_t** out)
+{
+    node_t* base = nullptr;
+    node_t* deg  = nullptr;
+    *out = nullptr;
+
+    err_t err = CopyNode(base_node, &base);
+    if (err == DIFF_OK) err = _NUM(pow - 1.0, &deg);
+    if (err == DIFF_OK) err = _POW(base, deg, out);
+
+    if (err != DIFF_OK)
+    {
+        DestroyNode(base);
+        DestroyNode(deg);
+    }
+
+    return err;
+}
+
+static err_t BuildPowFactor (const node_t* base_node, double pow, node_t** out)
+{
+    node_t* coeff    = nullptr;
+    node_t* pow_node = nullptr;
+    *out = nullptr;
+
+    err_t err = _NUM(pow, &coeff);
+    if (err == DIFF_OK) err = BuildReducedPow(base_node, pow, &pow_node);
+    if (err == DIFF_OK) err = _MULL(coeff, pow_node, out);
+
+    if (err != DIFF_OK)
+    {
+        DestroyNode(coeff);
+        DestroyNode(pow_node);
+    }
+
+    return err;
+}
+
+err_t DiffPow (const node_t* node, char diff_var, node_t** out LATEX_PARAM)
+{
+    *out = nullptr;
+
+    if (node->right == nullptr || node->right->type != NUM)
+        return DIFF_ERR_BAD_OP;
+
+    double pow = node->right->value.num;
+    if (IsEqual(pow, 0.0)) return _NUM(0.0, out);
+    if (IsEqual(pow, 1.0)) return _DL(out);
+
+    node_t* factor = nullptr;
+    node_t* du     = nullptr;
+
+    err_t err = BuildPowFactor(node->left, pow, &factor);
+    if (err == DIFF_OK) err = _DL(&du);
+    if (err == DIFF_OK) err = _MULL(factor, du, out);
+
+    if (err != DIFF_OK)
+    {
+        DestroyNode(factor);
+        DestroyNode(du);
+    }
+
+    return err;
+}
 
 err_t DiffOp (const node_t* node, char diff_var, node_t** out LATEX_PARAM)
 {
@@ -562,9 +622,15 @@ err_t DiffOp (const node_t* node, char diff_var, node_t** out LATEX_PARAM)
         case DIV:  return DiffDiv(node, diff_var, out LATEX_ARG(tex));
         case SIN:  return DiffSin(node, diff_var, out LATEX_ARG(tex));
         case COS:  return DiffCos(node, diff_var, out LATEX_ARG(tex));
+        case POW:  return DiffPow(node, diff_var, out LATEX_ARG(tex));
         default:   return DIFF_ERR_BAD_OP;
     }
 }
+
+#undef _DL
+#undef _DR
+#undef _CL
+#undef _CR
 
 err_t DiffN (const node_t* node, char diff_var, int order, node_t** out LATEX_PARAM)
 {
@@ -768,8 +834,15 @@ err_t SimplifyBase (node_t** node, bool* status)
             if (IsNum(cur->right, 1.0)) return ReplaceChild(node, cur->right, cur->left, status);
             break;
 
-        case SIN:
-        case COS:
+        case SIN: break;
+        case COS: break;
+
+        case POW:
+            if (IsNum(cur->right, 0.0)) return ReplaceNum(node, 1.0, status);
+            if (IsNum(cur->right, 1.0)) return ReplaceChild(node, cur->right, cur->left, status);
+            if (IsNum(cur->left,  1.0)) return ReplaceNum(node, 1.0, status);
+            if (IsNum(cur->left,  0.0)) return ReplaceNum(node, 0.0, status);
+            break;
         default:
             break;
     }
@@ -885,8 +958,9 @@ err_t SolverOp (node_t* node, var_array_t* array, double* out)
             *out = left / right;
             return DIFF_OK;
 
-        case SIN:  *out = sin(right); return DIFF_OK;
-        case COS:  *out = cos(right); return DIFF_OK;
+        case SIN:  *out = sin(right);       return DIFF_OK;
+        case COS:  *out = cos(right);       return DIFF_OK;
+        case POW:  *out = pow(left, right); return DIFF_OK;
 
         default:
             return DIFF_ERR_BAD_OP;

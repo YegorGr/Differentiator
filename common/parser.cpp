@@ -62,7 +62,7 @@ err_t GetT (const char** str, node_t** out)
     assert(out);
 
     node_t* left = nullptr;
-    err_t err = GetP(str, &left);
+    err_t err = GetPow(str, &left);
     if (err != DIFF_OK) return err;
 
     SkipSpaces(str);
@@ -73,7 +73,7 @@ err_t GetT (const char** str, node_t** out)
         (*str)++;
 
         node_t* right = nullptr;
-        err = GetP(str, &right);
+        err = GetPow(str, &right);
         if (err != DIFF_OK) return err;
 
         node_t* parent = nullptr;
@@ -83,6 +83,42 @@ err_t GetT (const char** str, node_t** out)
         left = parent;
         SkipSpaces(str);
     }
+    *out = left;
+
+    return DIFF_OK;
+}
+
+err_t GetPow (const char** str, node_t** out)
+{
+    assert(out);
+    assert(str);
+    assert(*str);
+
+    SkipSpaces(str);
+
+    node_t* left = nullptr;
+    err_t err = GetP(str, &left);
+    if (err != DIFF_OK)
+        return err;
+
+    if (**str == '^')
+    {
+        (*str)++;
+
+        node_t* right = nullptr;
+        err = GetPow(str, &right);
+
+        _POW(left, right, out);
+        
+        if (err != DIFF_OK)
+        {
+            DestroyNode(left);
+            DestroyNode(right);
+        }
+        
+        return err;
+    }
+
     *out = left;
 
     return DIFF_OK;

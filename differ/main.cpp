@@ -27,13 +27,13 @@ int main (int argc, const char* argv[])
     err_t err = GetG(&string, &tree);
 
     ON_LATEX(
-        FILE* tex = LatexBegin("report.tex");
+        FILE* tex = LatexBegin("latexDUMP.tex");
         LatexTitlePage(tex);
         if (err == DIFF_OK)
             LatexAddStep(tex, tree, "Исходное выражение:");
     )
 
-    int order = 2; 
+    int order = 1; 
     if (err == DIFF_OK) err = DiffN(tree, 'x', order, &diff_tree LATEX_ARG(tex));
 
     if (err == DIFF_OK) err = SetVar(&array, 'x', 0.5); 
@@ -44,7 +44,7 @@ int main (int argc, const char* argv[])
 
     ON_LATEX(
         LatexAddStep(tex, diff_tree, "Итоговая упрощённая производная:");
-        LatexEnd(tex, "report.tex");
+        LatexEnd(tex, "latexDUMP.tex");
     )
     
     if (err != DIFF_OK)

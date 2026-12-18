@@ -26,6 +26,7 @@ FILE* LatexBegin (const char* filename)
                  "\\usepackage[utf8]{inputenc}\n"
                  "\\usepackage[russian]{babel}\n"
                  "\\usepackage{amsmath}\n"
+                 "\\usepackage{breqn}\n"
                  "\\begin{document}\n\n");
     return tex;
 }
@@ -37,9 +38,9 @@ void LatexAddStep (FILE* tex, const node_t* node, const char* custom_text)
     const char* text = custom_text ? custom_text : PHRASES[rand() % PHRASES_COUNT];
 
     fprintf(tex, "%s\n"
-                 "\\begin{equation}\n    ", text);
+                 "\\begin{dmath}\n    ", text);
     PrintLatexNode(node, tex);
-    fprintf(tex, "\n\\end{equation}\n\n");
+    fprintf(tex, "\n\\end{dmath}\n\n");
 }
 
 err_t LatexEnd (FILE* tex, const char* filename)
@@ -59,7 +60,15 @@ static void PrintLatexNode (const node_t* node, FILE* out)
 {
     if (node == nullptr) return;
 
-    if (node->type == NUM) { fprintf(out, "%g", node->value.num); return; }
+    if (node->type == NUM)
+    {
+        if (node->value.num < 0.0)
+            fprintf(out, "(%g)", node->value.num);
+        else
+            fprintf(out, "%g", node->value.num);
+        return;
+    }
+
     if (node->type == VAR) { fprintf(out, "%c", node->value.var); return; }
 
     switch (node->value.op)
@@ -92,6 +101,16 @@ static void PrintLatexNode (const node_t* node, FILE* out)
         case COS:
             fprintf(out, "\\cos("); PrintLatexNode(node->right, out); fprintf(out, ")");
             break;
+        
+        case POW:
+            fprintf(out, "{");
+            if (node->left->type == OP) fprintf(out, "(");
+            PrintLatexNode(node->left, out);
+            if (node->left->type == OP) fprintf(out, ")");
+            fprintf(out, "}^{");
+            PrintLatexNode(node->right, out);
+            fprintf(out, "}");
+            break;
 
         default: break;
     }
@@ -104,10 +123,10 @@ void LatexTitlePage (FILE* tex)
     fprintf(tex,
             "\\begin{titlepage}\n"
             "    \\centering\n"
-            "    {\\large МФТИ лав \\par}\n"
+            "    {\\large МФТИ\\par}\n"
             "    \\vspace{0.3cm}\n"
             "    \\rule{\\linewidth}{0.5mm} \\\\[0.5cm]\n"
-            "    {\\Huge \\bfseries Символьное дифференцирование \\par}\n"
+            "    {\\Huge \\bfseries Дифференцирование \\par}\n"
             "    \\vspace{0.4cm}\n"
             "    {\\LARGE Программа тренировок $\\dfrac{d}{dx}$ (DDX) \\par}\n"
             "    \\vspace{0.3cm}\n"
@@ -116,15 +135,10 @@ void LatexTitlePage (FILE* tex)
             "    \\vspace{1.0cm}\n");
 
     fprintf(tex,
-            "    \\begin{quote}\n"
-            "        \\centering\n"
-            "        \\textit{«Если слишком часто брать $\\frac{d}{dx}$, то пупу }"
-            "    \\end{quote}\n"
-            "    \\vfill\n"
             "    \\begin{flushright}\n"
             "        \\large\n"
             "        \\textbf{Выполнил:} Гришин Егор \\\\\n"
-            "        \\textit{Статус:} девушки нет\n"
+            "        \\textbf{Статус:} девушки нет\n"
             "    \\end{flushright}\n"
             "\\end{titlepage}\n\n");
 }
