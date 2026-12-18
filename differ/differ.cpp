@@ -873,6 +873,9 @@ err_t SimplifyBase (node_t** node, bool* status)
             if (_IS_ONE(cur->left))  return _RN(1.0);
             if (_IS_NUL(cur->left))  return _RN(0.0);
             break;
+
+        case LN: break;
+
         default:
             break;
     }
